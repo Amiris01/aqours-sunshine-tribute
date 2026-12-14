@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { Lang } from '../content/types'
+import type { Lang } from '@shared/content/types'
 
 const KEY = 'aqours-v2-lang'
 

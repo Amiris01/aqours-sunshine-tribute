@@ -1,0 +1,6 @@
+{
+  "name": "aqours-shared",
+  "private": true,
+  "description": "Assets, code and config shared by v1/, v2/ and v3/. Not installed on its own; each app imports from it by path.",
+  "type": "module"
+}

@@ -3,11 +3,11 @@ import { m as motion, type Variants } from 'motion/react'
 import { subunits, type SubUnit } from '../../content/subunits'
 import { memberAssets } from '../../content/members'
 import { asset } from '../../lib/asset'
-import { onColor } from '../../lib/color'
+import { onColor } from '@shared/lib/color'
 import { SectionHeading } from '../../lib/SectionHeading'
 import { useT } from '../../i18n'
 import { useMemberView } from '../../store/memberView'
-import { DUR, EASE } from '../../motion/tokens'
+import { DUR, EASE } from '@shared/motion/tokens'
 
 // The trio fades in once, the first time each unit scrolls into view.
 const stage: Variants = { hidden: {}, shown: { transition: { staggerChildren: 0.09 } } }

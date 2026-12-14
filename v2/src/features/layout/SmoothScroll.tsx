@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useReducedMotion } from 'motion/react'
 import Lenis from 'lenis'
 import { setLenis } from '../../motion/lenis'
-import { easeOutExpo } from '../../motion/tokens'
+import { easeOutExpo } from '@shared/motion/tokens'
 
 export function SmoothScroll() {
   const reduce = useReducedMotion()

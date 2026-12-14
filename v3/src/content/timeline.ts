@@ -1,4 +1,4 @@
-import type { Localized } from './types'
+import type { Localized } from '@shared/content/types'
 
 export interface Milestone {
   /** Year or year.month; the month is written out per language (lib/format formatDate). */

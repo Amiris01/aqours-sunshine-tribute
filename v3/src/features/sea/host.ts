@@ -1,4 +1,4 @@
-import { hasWebGL } from '../../lib/webgl'
+import { hasWebGL } from '@shared/lib/webgl'
 import { whenIdle } from '../../lib/whenIdle'
 import { runCanvasLoop } from '../rainbow/loop'
 import type { Look, Sea } from './sea3d'

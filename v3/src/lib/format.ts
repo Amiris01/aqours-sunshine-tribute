@@ -1,4 +1,4 @@
-import type { Lang } from '../content/types'
+import type { Lang } from '@shared/content/types'
 
 export function fmtTime(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return '0:00'

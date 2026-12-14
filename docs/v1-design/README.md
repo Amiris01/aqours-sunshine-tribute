@@ -1,13 +1,11 @@
 # V1 design archive
 
-Reference material V1 (`v1/src`) was built from. **None of this is
-part of the build** — it's kept for historical context and as the source of
-truth for exact spacing, motion, and content.
+The briefs V1 (`v1/src`) was built from. Not part of any build; kept as the
+record of why V1 looks and moves the way it does.
 
-- **`HANDOFF-BRIEF.md`** — the original handoff brief describing the intended
-  page (the long-form spec; the app was implemented from this).
-- **`DESIGN-HANDOFF.md`** — shorter redesign brief for the visual refresh.
-- **`redesign-snapshot/`** — the original Design Component HTML prototype
-  (`Aqours-Sunshine.dc.html` + `preview/`) and an early `src/` snapshot.
-  Authored in a proprietary `<x-dc>` / `support.js` format; will not run as
-  plain HTML outside that environment.
+- **`HANDOFF-BRIEF.md`** — the original long-form brief the page was implemented from.
+- **`DESIGN-HANDOFF.md`** — the shorter brief for the visual refresh.
+
+The original HTML prototype and an early source snapshot were removed on
+2026-12-14 (they only ran inside the tool that made them); they are in the git
+history before commit `4e4627d`.

@@ -1,4 +1,4 @@
-import { contrast, onColor } from './color'
+import { contrast, onColor } from '@shared/lib/color'
 import { members } from '../content/members'
 
 it('picks the text colour with the higher contrast on each member colour', () => {

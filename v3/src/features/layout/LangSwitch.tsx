@@ -1,7 +1,7 @@
 import { useLang } from '../../store/lang'
 import { useT } from '../../i18n'
-import { prefersReducedMotion } from '../../lib/motionPref'
-import type { Lang } from '../../content/types'
+import { prefersReducedMotion } from '@shared/lib/motionPref'
+import type { Lang } from '@shared/content/types'
 
 const OPTIONS: { lang: Lang; label: string }[] = [
   { lang: 'en', label: 'EN' },

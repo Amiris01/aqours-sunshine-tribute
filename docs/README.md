@@ -4,7 +4,8 @@ Design and planning records. Nothing here is part of any build.
 
 | Folder | What it holds |
 |---|---|
-| [`v1-design/`](v1-design/) | The design brief and prototype V1 was built from. |
+| [`v1-design/`](v1-design/) | The design briefs V1 was built from. |
+| [`readme/`](readme/) | Screenshots and the colour strip used by the root README (captured from the live sites; retake them after visible changes). |
 | [`superpowers/specs/`](superpowers/specs/) | Design specs, one per redesign, named by date. |
 | [`superpowers/plans/`](superpowers/plans/) | Implementation plans that go with each spec. |
 

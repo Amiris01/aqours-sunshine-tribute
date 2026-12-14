@@ -1,5 +1,5 @@
 import { timeline, type Milestone } from '../../content/timeline'
-import { pick } from '../../content/types'
+import { pick } from '@shared/content/types'
 import { SectionHeading } from '../../lib/SectionHeading'
 import { useLang } from '../../store/lang'
 

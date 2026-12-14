@@ -20,8 +20,10 @@ the house rules more than a process.
 - **V2** (`v2/`) is kept online as it is. Fix bugs only.
 - **V1** (`v1/`) is preserved as the original. Don't change it without a clear reason.
 
-The apps never import from each other. Shared assets are copied, on purpose, so
-each version can change or stay frozen on its own.
+The apps never import from each other. What two or more of them use unchanged
+lives once in `shared/` (see `shared/README.md`): put an asset there only when the
+apps use the identical file, and code only when it imports nothing from an app.
+Anything one version needs to change stays in that version's folder.
 
 ## Before you push
 
@@ -30,6 +32,9 @@ npm run typecheck   # v2, v3
 npm test            # v2, v3
 npm run build       # all
 ```
+
+A change in `shared/` reaches every app that uses it: run the checks in `v2/` and
+`v3/` (and build `v1/` for asset changes).
 
 CI (`.github/workflows/ci.yml`) runs the same on every pull request and on every
 push to a branch other than `main`.

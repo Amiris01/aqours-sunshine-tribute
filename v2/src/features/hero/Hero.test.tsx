@@ -4,7 +4,7 @@ import { vi } from 'vitest'
 import { usePlayer } from '../../store/player'
 import { useLang } from '../../store/lang'
 
-vi.mock('../../lib/webgl', () => ({ hasWebGL: () => false }))
+vi.mock('@shared/lib/webgl', () => ({ hasWebGL: () => false }))
 const { Hero } = await import('./Hero')
 
 beforeEach(() => {

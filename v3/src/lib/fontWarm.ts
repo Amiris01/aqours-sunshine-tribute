@@ -1,5 +1,5 @@
 import { members } from '../content/members'
-import { pick, type Lang } from '../content/types'
+import { pick, type Lang } from '@shared/content/types'
 import { dict } from '../i18n'
 import { formatBirthday } from './format'
 

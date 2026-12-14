@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { prefersReducedMotion } from '../../lib/motionPref'
+import { prefersReducedMotion } from '@shared/lib/motionPref'
 import type { Status } from '../../store/player'
-import { beatPulse } from './beat'
-import { createAutoGain, toBands } from './spectrum'
+import { beatPulse } from '@shared/music/beat'
+import { createAutoGain, toBands } from '@shared/music/spectrum'
 
 /**
  * The penlight spectrum along the top of the player: frequency bands from bass

@@ -7,7 +7,7 @@ import { ArrowIcon, CloseIcon } from '../../lib/icons'
 import { useT } from '../../i18n'
 import { useLang } from '../../store/lang'
 import { useAlbum } from '../../store/album'
-import { DUR, EASE } from '../../motion/tokens'
+import { DUR, EASE } from '@shared/motion/tokens'
 import { cardNames, cardTint } from './cardInfo'
 import { useSwipe } from '../../lib/useSwipe'
 

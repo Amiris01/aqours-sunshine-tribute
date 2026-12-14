@@ -2,7 +2,7 @@ import { useCallback } from 'react'
 import { en, type Dict, type Key } from './en'
 import { ja } from './ja'
 import { useLang } from '../store/lang'
-import type { Lang } from '../content/types'
+import type { Lang } from '@shared/content/types'
 
 export type { Key }
 export const dict: Record<Lang, Dict> = { en, ja }

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useT } from '../../i18n'
-import { prefersReducedMotion } from '../../lib/motionPref'
+import { prefersReducedMotion } from '@shared/lib/motionPref'
 import { SectionHeading } from '../../lib/SectionHeading'
 import { FaceGroup, STAGE_CUT, type GroupLayout } from '../day/FaceGroup'
 import { ArenaCanvas } from './ArenaCanvas'

@@ -1,5 +1,5 @@
 import { flushSync } from 'react-dom'
-import { prefersReducedMotion } from './motionPref'
+import { prefersReducedMotion } from '@shared/lib/motionPref'
 
 // One element turning into another across a state change, with the browser's View
 // Transitions API: motion that answers the visitor's own action (opening a member's

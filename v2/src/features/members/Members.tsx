@@ -1,6 +1,6 @@
 import { lazy, Suspense, useRef } from 'react'
 import { m as motion, type Variants } from 'motion/react'
-import { DUR, EASE } from '../../motion/tokens'
+import { DUR, EASE } from '@shared/motion/tokens'
 import { members } from '../../content/members'
 import { SectionHeading } from '../../lib/SectionHeading'
 import { ErrorBoundary } from '../../lib/ErrorBoundary'

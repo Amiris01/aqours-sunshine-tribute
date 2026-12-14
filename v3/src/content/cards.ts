@@ -1,5 +1,5 @@
 import { asset } from '../lib/asset'
-import type { Lang } from './types'
+import type { Lang } from '@shared/content/types'
 import raw from './cards.json'
 
 // Aqours UR cards from Love Live! School idol festival, as transparent renders.

@@ -1,5 +1,5 @@
 import { asset } from '../lib/asset'
-import type { Localized } from './types'
+import type { Localized } from '@shared/content/types'
 
 // Verified against official profiles (see spec "Content — verified data").
 // V1 had several wrong heights/blood types/colors; do not copy from V1.

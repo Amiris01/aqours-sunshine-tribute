@@ -4,7 +4,7 @@ import { members } from '../../content/members'
 import { BELOW, easeOut, MOON, SUN } from './evening'
 import { SeaCanvas } from '../sea/SeaCanvas'
 import { glitter, SEA_VIEW, SKY_VIEW, stars, swell, VIEW } from './scene'
-import { prefersReducedMotion } from '../../lib/motionPref'
+import { prefersReducedMotion } from '@shared/lib/motionPref'
 import { useT } from '../../i18n'
 import { Blade } from '../rainbow/Blade'
 

@@ -1,6 +1,6 @@
 import type { CSSProperties, Ref } from 'react'
 import { memberAssets, type ShownMember } from '../../content/members'
-import { onColor } from '../../lib/color'
+import { onColor } from '@shared/lib/color'
 import { useT } from '../../i18n'
 
 /**

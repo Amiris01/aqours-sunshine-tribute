@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { members } from '../../content/members'
 import { useT } from '../../i18n'
-import { prefersReducedMotion } from '../../lib/motionPref'
+import { prefersReducedMotion } from '@shared/lib/motionPref'
 
 // The nine image colours ordered by hue so the bands read as a rainbow.
 const ORDER = ['04', '01', '07', '03', '05', '08', '09', '02', '06']

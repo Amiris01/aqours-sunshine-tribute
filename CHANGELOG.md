@@ -22,10 +22,20 @@ Notable changes to the site, newest first. Each version is a separate app
   everywhere; quieter player; controls at least 44 px; fewer repaints in the live section.
 - V1, V2: Ruby's blurb corrected; she is Dia's younger sister, not the youngest member.
 
+### Changed (structure)
+- Shared assets centralized in `shared/public/` (46 files that were copied into two or
+  three apps); a Vite plugin layers them under each app's `public/`, so URLs and the
+  built sites are unchanged.
+- Framework-free code shared by V2 and V3 (`beat`, `spectrum`, `color`, `motionPref`,
+  `webgl`, motion tokens, content types) moved to `shared/src`, imported as `@shared/...`;
+  its tests run once instead of in both apps. V2/V3 `tsconfig` extend `shared/tsconfig.base.json`.
+- Removed the V1 prototype snapshot from `docs/v1-design/` (it only ran in its authoring tool).
+
 ### Added
 - `ci.yml`: tests and builds every version on pull requests and non-`main` pushes.
 - `.gitattributes`, `.editorconfig`, `.nvmrc`, `engines` in each `package.json`.
-- `CONTRIBUTING.md`, this changelog, `docs/README.md`.
+- `CONTRIBUTING.md`, this changelog, `docs/README.md`, `shared/README.md`; every app
+  README rewritten with its live link, status, layout and what it takes from `shared/`.
 
 ## V3 — 2026-12-14
 

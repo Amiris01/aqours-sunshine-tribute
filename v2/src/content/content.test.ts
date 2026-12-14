@@ -1,9 +1,11 @@
-import { existsSync } from 'node:fs'
-import { resolve } from 'node:path'
 import { members, memberAssetPath } from './members'
 import { subunits } from './subunits'
 import { releases, spotifyUri, spotifyOpenUrl } from './discography'
 import { timeline } from './timeline'
+import { publicFileExists } from '../../../shared/vite/sharedPublic.js'
+
+// An asset counts as shipped when it is in this app's public/ or in shared/public.
+const hasPublicFile = (rel: string) => publicFileExists(process.cwd(), rel)
 
 const HEX = /^#[0-9A-Fa-f]{6}$/
 
@@ -26,7 +28,7 @@ describe('members', () => {
     for (const m of members) {
       expect(m.color).toMatch(HEX)
       for (const kind of ['portrait', 'emblem', 'banner', 'sign'] as const) {
-        expect(existsSync(resolve('public', memberAssetPath(m, kind))), `${m.slug} ${kind}`).toBe(true)
+        expect(hasPublicFile(memberAssetPath(m, kind)), `${m.slug} ${kind}`).toBe(true)
       }
     }
   })
@@ -37,7 +39,7 @@ describe('subunits', () => {
     expect(subunits.map((u) => u.name)).toEqual(['CYaRon!', 'AZALEA', 'Guilty Kiss'])
     for (const u of subunits) {
       expect(u.members).toHaveLength(3)
-      expect(existsSync(resolve('public', u.logo))).toBe(true)
+      expect(hasPublicFile(u.logo)).toBe(true)
     }
     const azalea = subunits.find((u) => u.name === 'AZALEA')!
     expect(azalea.members.map((m) => m.slug).sort()).toEqual(['dia', 'hanamaru', 'kanan'])
@@ -74,7 +76,7 @@ describe('timeline', () => {
 
 describe('performance assets', () => {
   it('ships the hero logo as webp', () => {
-    expect(existsSync(resolve('public', 'assets/logo/aqours-logo.webp'))).toBe(true)
+    expect(hasPublicFile('assets/logo/aqours-logo.webp')).toBe(true)
   })
 })
 

@@ -2,12 +2,12 @@ import { useRef, useState, type CSSProperties } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { AnimatePresence, m as motion } from 'motion/react'
 import { members, memberAssets } from '../../content/members'
-import { pick } from '../../content/types'
+import { pick } from '@shared/content/types'
 import { formatBirthday } from '../../lib/format'
 import { ArrowIcon, CloseIcon } from '../../lib/icons'
 import { useT, type Key } from '../../i18n'
 import { useLang } from '../../store/lang'
-import { DUR, EASE } from '../../motion/tokens'
+import { DUR, EASE } from '@shared/motion/tokens'
 
 interface Props {
   num: string | null

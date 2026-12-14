@@ -1,6 +1,6 @@
 import type { Card } from '../../content/cards'
 import { members } from '../../content/members'
-import type { Lang } from '../../content/types'
+import type { Lang } from '@shared/content/types'
 
 const bySlug = new Map(members.map((m) => [m.slug, m]))
 

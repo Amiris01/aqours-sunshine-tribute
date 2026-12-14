@@ -1,4 +1,4 @@
-import type { Localized } from './types'
+import type { Localized } from '@shared/content/types'
 
 export interface Release {
   id: string
