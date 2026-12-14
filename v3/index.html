@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F7FAFC" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- CSP mirrors V1: Spotify embed + IFrame API ('unsafe-eval' is required by
+         Spotify's API), Google Fonts. Nothing broader. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+        script-src 'self' 'unsafe-eval' https://open.spotify.com https://embed-cdn.spotifycdn.com;
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+        font-src 'self' https://fonts.gstatic.com;
+        img-src 'self' data: https://*.spotifycdn.com https://i.scdn.co;
+        connect-src 'self' https://open.spotify.com https://*.spotify.com;
+        frame-src https://open.spotify.com;
+        base-uri 'self';
+        form-action 'none';
+        object-src 'none'"
+    />
+    <!-- ?v=: browsers hold on to favicons; raise it when the icon changes. -->
+    <link rel="icon" href="/aqours-sunshine-tribute/v3/favicon.ico?v=3" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/aqours-sunshine-tribute/v3/favicon.svg?v=3" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/aqours-sunshine-tribute/v3/favicon-32.png?v=3" />
+    <link rel="apple-touch-icon" href="/aqours-sunshine-tribute/v3/apple-touch-icon.png?v=3" />
+    <title>Aqours | Love Live! Sunshine!! fan tribute</title>
+    <meta name="description" content="A fan site about Aqours from Love Live! Sunshine!!: the nine members, 360 School idol festival cards, ten songs and the Aqours Rainbow." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aqours | Love Live! Sunshine!! fan tribute" />
+    <meta property="og:description" content="A fan site about Aqours from Love Live! Sunshine!!: the nine members, 360 School idol festival cards, ten songs and the Aqours Rainbow." />
+    <meta property="og:image" content="https://amiris01.github.io/aqours-sunshine-tribute/v3/assets/logo/aqours-logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700&family=M+PLUS+2:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

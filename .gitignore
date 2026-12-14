@@ -6,3 +6,10 @@ dist
 
 # Local session/working notes — not part of the site
 .remember
+
+# Source voice clips (copyrighted game audio, 800+ MB) — local reference only
+Voice Line/
+
+# Build/tool caches
+__pycache__/
+*.tsbuildinfo

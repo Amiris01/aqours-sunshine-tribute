@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+/* From tablet size up the shape of the screen decides the layout, not only its width:
+   `wide` (landscape, every desktop) sets things side by side, `tall` (a tablet held upright) stacks them. */
+@custom-variant wide (@media (min-width: 768px) and (orientation: landscape));
+@custom-variant tall (@media (min-width: 768px) and (orientation: portrait));
+
+/* "Day into Night": a bright day in Uchiura (sea-washed white, navy ink, sea blue,
+   mikan) that turns into a night concert (black, penlight colour). Headings are set in
+   M PLUS Rounded 1c Black, fat and round like the Aqours logo, in both languages; body in its sister M PLUS 2. The page-level
+   --bg/--fg/... follow html[data-phase]; sections can also pin their own. */
+@theme {
+  --color-paper: #f7fafc;   /* day page: sea-washed white */
+  --color-paper-2: #e8f1f7; /* raised surfaces: a touch of sea */
+  --color-ink: #0b1a2e;     /* day text: harbour navy */
+  --color-ink-soft: #4a5568;/* day secondary (≥ 7:1 on paper) */
+  --color-sea: #3d9be9;     /* Aqours blue */
+  --color-mikan: #ff9547;   /* Chika's mikan, the day accent */
+  --color-night: #000000;   /* night page */
+  --color-night-2: #0e1116; /* night raised surfaces */
+  --color-moon: #e8ecf2;    /* night text */
+  --color-mono: #9aa3b2;    /* night secondary (≥ 7:1 on night) */
+  --color-wire: #262b34;    /* night rules and box outlines */
+
+  /* A day in Uchiura: each day section is lit at its own hour. Sampled from the official
+     art the site ships: the Aqours logo (blue #3299e9, offset shadow #355e93) and the
+     beach-at-golden-hour key visuals (sea, sand, peach, lavender). */
+  --color-logo: #3299e9;       /* Aqours logo blue */
+  --color-logo-shade: #355e93; /* the logo's offset shadow */
+  --color-sky: #cfe9fa;        /* morning sky, high up */
+  --color-haze: #eef8fe;       /* morning sky at the horizon */
+  --color-shallows: #5db2ec;   /* the sea near the beach */
+  --color-deep: #1d4e86;       /* Suruga Bay, deep water (white text ≥ 8:1) */
+  --color-noon: #f2f8fd;       /* noon light */
+  --color-bay: #a9d8f5;        /* afternoon sky over the bay, behind the album */
+  --color-afternoon: #ffd9a3;  /* mikan-coloured late afternoon, into the sunset */
+  --color-link: #1a5aa3;       /* links on any day colour (≥ 4.5:1 on sand) */
+
+  /* One type scale. Fixed steps from Tailwind (12, 14, 16, 18, 20, 24, 30, 36, 48, 60) plus three fluid
+     sizes for the big lines, each landing on a step at its widest (1440px and up): display 96, title 60, lead 36. */
+  --text-display: clamp(2.5rem, 6.67vw, 6rem);
+  --text-title: clamp(2.25rem, 4.17vw, 3.75rem);
+  --text-lead: clamp(1.25rem, 2.5vw, 2.25rem);
+
+  --font-display: "M PLUS Rounded 1c", "M PLUS 2", system-ui, sans-serif;
+  --font-sans: "M PLUS 2", system-ui, sans-serif;
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 240ms;
+}
+
+:root {
+  --bg: var(--color-paper);
+  --fg: var(--color-ink);
+  --muted: var(--color-ink-soft);
+  --line: color-mix(in oklab, var(--color-ink) 16%, transparent);
+  --accent: var(--color-sea);
+  --panel: var(--color-paper-2);
+}
+/* Night colours: on the night sections themselves, and on the bar/player while it is night. */
+.theme-night,
+[data-phase="night"] {
+  --bg: var(--color-night);
+  --fg: var(--color-moon);
+  --muted: var(--color-mono);
+  --line: var(--color-wire);
+  --accent: var(--color-moon);
+  --panel: var(--color-night-2);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+html, body { overflow-x: clip; } /* clip, not hidden: no sideways panning, and sticky still works */
+/* Line breaking: balanced headings and no orphaned last words; in Japanese, Chrome and
+   Edge 119+ also keep phrases whole (word-break: auto-phrase). Others fall back to normal breaking. */
+@layer base {
+  /* Style only (text-wrap-style), so `truncate` and other nowrap utilities keep working. */
+  :is(h1, h2, h3) { text-wrap-style: balance; }
+  p { text-wrap-style: pretty; }
+  :lang(ja) :is(h1, h2, h3, p, li) { word-break: auto-phrase; }
+}
+/* Japanese glyphs are taller than Latin capitals: give Japanese display headings room. */
+:lang(ja) :is(h2, h3).font-display { line-height: 1.18; }
+
+/* Display type: the rounded family at 700, the same weight as bold body text (two weights in all). */
+.font-display { font-weight: 700; font-synthesis: none; }
+
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+::selection { background: var(--color-mikan); color: var(--color-ink); }
+
+
+/* Lenis recommended base styles. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+
+/* Penlights sway together while music plays — a crowd keeping time. */
+@keyframes sway {
+  from { transform: rotate(var(--tilt, 0deg)) translateY(0); }
+  to { transform: rotate(calc(var(--tilt, 0deg) * -1 + var(--lean, 0deg))) translateY(-2px); }
+}
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+/* A call shouted across the hall: up big, then gone (opacity and transform only). */
+@keyframes chant-pop {
+  0% { opacity: 0; transform: scale(0.7); }
+  18% { opacity: 0.95; transform: scale(1.04); }
+  60% { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+.chant-pop { display: block; opacity: 0; will-change: transform, opacity; font-size: clamp(3rem, 11vw, 10rem); }
+
+/* Off-screen sections skip style, layout and paint (lib/renderSkip.ts). Each always
+   records its real height (`auto`), and skipping turns on (html.skip-offscreen) only once
+   all have been laid out, so a skipped section keeps its place at its true height.
+   Not the hero: Chrome hangs if it is skipped while a member's page morphs open. */
+main > section:not(#top), #night > section, body footer { contain-intrinsic-size: auto 900px; }
+.skip-offscreen :is(main > section:not(#top), #night > section, body footer) { content-visibility: auto; }
+
+/* A member's card growing into her page (lib/morph.ts): unhurried, on the site's easing. */
+::view-transition-group(member) { animation-duration: 520ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(member), ::view-transition-new(member) { height: 100%; object-fit: cover; }
+::view-transition-group(root) { animation-duration: 420ms; }
+/* Album cards finding their new places after a filter change. */
+::view-transition-group(*.album-card) { animation-duration: 460ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Entrances that run on the compositor (CSS transform/opacity, no per-frame JavaScript):
+   the hero's sunrise, its letters, the line-ups. Per element: --delay, --rise (distance), --dur.
+   `backwards`, not `both`: they end in the element's own place, and an animation that keeps
+   filling keeps its layer, which the GPU then has to redraw for as long as the page is open. */
+@keyframes rise-in { from { opacity: 0; transform: translate3d(0, var(--rise, 40px), 0); } }
+@keyframes rise-only { from { transform: translate3d(0, var(--rise, 40px), 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in { animation: rise-in var(--dur, 1s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) backwards; }
+  .rise-only { animation: rise-only var(--dur, 1s) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) backwards; }
+}
+
+/* The Rainbow's stage. Each girl rides a lift up through the floor on her number, and back down
+   for a replay; the stage's front edge hides what is below it. Her spotlight marks the moment. */
+.stage-lift { transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1); }
+.stage-lift[data-up="false"] { transform: translate3d(0, var(--down), 0); transition: transform 460ms cubic-bezier(0.6, 0, 0.9, 0.5); }
+@keyframes spot-hit { 0% { opacity: 0; } 14% { opacity: 1; } 45% { opacity: 0.85; } 100% { opacity: 0; } }
+.stage-spot { opacity: 0; transition: opacity 300ms;
+  background: conic-gradient(from calc(180deg - var(--open)) at 50% 0, transparent 0, var(--c) var(--open), transparent calc(2 * var(--open)));
+  mask-image: linear-gradient(to bottom, black 20%, rgb(0 0 0 / 0.45)); }
+.stage-spot[data-focus="true"] { opacity: 0.85; }
+@media (prefers-reduced-motion: no-preference) { .stage-spot[data-up="true"] { animation: spot-hit 1500ms ease-out; } }
+
+/* Nav links: an underline draws in on hover and keyboard focus (transform only). */
+.sweep { position: relative; }
+.sweep::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: left; transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+.sweep:hover::after, .sweep:focus-visible::after, .sweep[aria-current]::after { transform: scaleX(1); }
+
+/* Main actions dip a touch when pressed: the press answers the finger. */
+@media (prefers-reduced-motion: no-preference) {
+  .press { transition-property: transform, color, background-color, border-color; transition-duration: 140ms; }
+  .press:active { transform: scale(0.97); }
+}
+
+
+/* The setlist's CD: the disc slides out from behind its jacket, then spins while the song plays
+   (paused in place otherwise). The jacket of a newly chosen single settles in. Transform/opacity only. */
+@keyframes cd-out { from { transform: translate3d(-42%, 0, 0); } }
+@keyframes cd-spin { to { transform: rotate(1turn); } }
+@keyframes jacket-in { from { opacity: 0; transform: translate3d(-3%, 0, 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .cd-out { animation: cd-out 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards; }
+  .cd-spin { animation: cd-spin 2.2s linear infinite; }
+  .jacket-in { animation: jacket-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+}
+
+/* Dusk: two star layers fading in turn (opacity only). */
+/* Light on the water: each layer of glints swells and fades, sliding a touch with the waves. */
+@keyframes shimmer { from { opacity: 0.45; transform: translate3d(-0.5%, 0, 0); } to { opacity: 1; transform: translate3d(0.5%, 0, 0); } }
+@keyframes twinkle { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: no-preference) {
+  .shimmer-a { animation: shimmer 2.3s ease-in-out infinite alternate; }
+  .shimmer-b { animation: shimmer 1.7s ease-in-out infinite alternate-reverse; }
+  .twinkle-a { animation: twinkle 3.4s ease-in-out infinite; }
+  .twinkle-b { animation: twinkle 4.3s ease-in-out -1.7s infinite; }
+}
+
+/* The hero's sea: each swell is two wave periods wide; shifting it half its width loops. */
+@keyframes swell-drift { to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .sea-swell { animation: swell-drift 18s linear infinite; }
+  [data-paused] .sea-swell { animation-play-state: paused; }
+  .chant-pop { animation: chant-pop 0.62s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  [data-sway="true"] .blade-sway { animation: sway 0.9s ease-in-out infinite alternate; }
+  .eq-bar { animation: eq 0.9s ease-in-out infinite; }
+}
+
+/* Language switch: a quick dip so text swaps without a jump (skipped under reduced motion). */
+#root { transition: opacity 140ms cubic-bezier(0.22, 1, 0.36, 1); }
+html.lang-fade #root { opacity: 0.2; }

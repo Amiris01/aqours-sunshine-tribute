@@ -1,0 +1,812 @@
+[
+ {
+  "id": 1154,
+  "members": [
+   "dia"
+  ],
+  "set": "Job",
+  "setJa": "職業",
+  "unidolized": true
+ },
+ {
+  "id": 1165,
+  "members": [
+   "yoshiko"
+  ],
+  "set": "Animal",
+  "setJa": "動物",
+  "unidolized": true
+ },
+ {
+  "id": 1177,
+  "members": [
+   "hanamaru"
+  ],
+  "set": "Animal",
+  "setJa": "動物",
+  "unidolized": true
+ },
+ {
+  "id": 1232,
+  "members": [
+   "kanan"
+  ],
+  "set": "Circus",
+  "setJa": "サーカス",
+  "unidolized": true
+ },
+ {
+  "id": 1273,
+  "members": [
+   "chika"
+  ],
+  "set": "Summer Beach",
+  "setJa": "サマービーチ",
+  "unidolized": true
+ },
+ {
+  "id": 1284,
+  "members": [
+   "you"
+  ],
+  "set": "Wonderland",
+  "setJa": "不思議の国",
+  "unidolized": true
+ },
+ {
+  "id": 1294,
+  "members": [
+   "riko"
+  ],
+  "set": "Wonderland",
+  "setJa": "不思議の国",
+  "unidolized": true
+ },
+ {
+  "id": 1320,
+  "members": [
+   "ruby"
+  ],
+  "set": "Blu-Ray Limited URs",
+  "setJa": "BD限定のUR",
+  "unidolized": false
+ },
+ {
+  "id": 1358,
+  "members": [
+   "mari"
+  ],
+  "set": "Momijigari",
+  "setJa": "紅葉狩り",
+  "unidolized": true
+ },
+ {
+  "id": 1729,
+  "members": [
+   "hanamaru"
+  ],
+  "set": "Universe",
+  "setJa": "宇宙",
+  "unidolized": true
+ },
+ {
+  "id": 1752,
+  "members": [
+   "dia"
+  ],
+  "set": "Universe",
+  "setJa": "宇宙",
+  "unidolized": true
+ },
+ {
+  "id": 1822,
+  "members": [
+   "yoshiko"
+  ],
+  "set": "School Unity Limited URs",
+  "setJa": "スクール・ユニティ限定のUR",
+  "unidolized": false
+ },
+ {
+  "id": 1824,
+  "members": [
+   "ruby"
+  ],
+  "set": "School Unity Limited URs",
+  "setJa": "スクール・ユニティ限定のUR",
+  "unidolized": false
+ },
+ {
+  "id": 1836,
+  "members": [
+   "chika"
+  ],
+  "set": "School Unity Limited URs",
+  "setJa": "スクール・ユニティ限定のUR",
+  "unidolized": false
+ },
+ {
+  "id": 1837,
+  "members": [
+   "riko"
+  ],
+  "set": "School Unity Limited URs",
+  "setJa": "スクール・ユニティ限定のUR",
+  "unidolized": false
+ },
+ {
+  "id": 1838,
+  "members": [
+   "you"
+  ],
+  "set": "School Unity Limited URs",
+  "setJa": "スクール・ユニティ限定のUR",
+  "unidolized": false
+ },
+ {
+  "id": 1860,
+  "members": [
+   "kanan"
+  ],
+  "set": "School Unity Limited URs",
+  "setJa": "スクール・ユニティ限定のUR",
+  "unidolized": false
+ },
+ {
+  "id": 1862,
+  "members": [
+   "mari"
+  ],
+  "set": "School Unity Limited URs",
+  "setJa": "スクール・ユニティ限定のUR",
+  "unidolized": false
+ },
+ {
+  "id": 1951,
+  "members": [
+   "yoshiko"
+  ],
+  "set": "6th Anniversary Limited URs",
+  "setJa": "6周年記念衣装 限定UR",
+  "unidolized": true
+ },
+ {
+  "id": 1952,
+  "members": [
+   "hanamaru"
+  ],
+  "set": "6th Anniversary Limited URs",
+  "setJa": "6周年記念衣装 限定UR",
+  "unidolized": true
+ },
+ {
+  "id": 1953,
+  "members": [
+   "ruby"
+  ],
+  "set": "6th Anniversary Limited URs",
+  "setJa": "6周年記念衣装 限定UR",
+  "unidolized": true
+ },
+ {
+  "id": 2005,
+  "members": [
+   "kanan"
+  ],
+  "set": "6th Anniversary Limited URs",
+  "setJa": "6周年記念衣装 限定UR",
+  "unidolized": true
+ },
+ {
+  "id": 2006,
+  "members": [
+   "dia"
+  ],
+  "set": "6th Anniversary Limited URs",
+  "setJa": "6周年記念衣装 限定UR",
+  "unidolized": true
+ },
+ {
+  "id": 2007,
+  "members": [
+   "mari"
+  ],
+  "set": "6th Anniversary Limited URs",
+  "setJa": "6周年記念衣装 限定UR",
+  "unidolized": true
+ },
+ {
+  "id": 2034,
+  "members": [
+   "chika"
+  ],
+  "set": "6th Anniversary Limited URs",
+  "setJa": "6周年記念衣装 限定UR",
+  "unidolized": true
+ },
+ {
+  "id": 2035,
+  "members": [
+   "riko"
+  ],
+  "set": "6th Anniversary Limited URs",
+  "setJa": "6周年記念衣装 限定UR",
+  "unidolized": true
+ },
+ {
+  "id": 2036,
+  "members": [
+   "you"
+  ],
+  "set": "6th Anniversary Limited URs",
+  "setJa": "6周年記念衣装 限定UR",
+  "unidolized": true
+ },
+ {
+  "id": 2240,
+  "members": [
+   "yoshiko"
+  ],
+  "set": "Christmas Gift",
+  "setJa": "クリスマスプレゼント",
+  "unidolized": true
+ },
+ {
+  "id": 2256,
+  "members": [
+   "you"
+  ],
+  "set": "Seven Lucky Gods",
+  "setJa": "七福神",
+  "unidolized": true
+ },
+ {
+  "id": 2267,
+  "members": [
+   "riko"
+  ],
+  "set": "Seven Lucky Gods",
+  "setJa": "七福神",
+  "unidolized": true
+ },
+ {
+  "id": 2291,
+  "members": [
+   "chika"
+  ],
+  "set": "Cat Café",
+  "setJa": "ネコカフェ",
+  "unidolized": true
+ },
+ {
+  "id": 2303,
+  "members": [
+   "dia"
+  ],
+  "set": "Spring Fairy",
+  "setJa": "春の妖精",
+  "unidolized": true
+ },
+ {
+  "id": 2304,
+  "members": [
+   "hanamaru"
+  ],
+  "set": "Birthday Live Limited URs",
+  "setJa": "バースデーライブ 限定UR",
+  "unidolized": false
+ },
+ {
+  "id": 2376,
+  "members": [
+   "ruby"
+  ],
+  "set": "7th Anniversary Limited URs",
+  "setJa": "7周年記念衣装 限定UR",
+  "unidolized": false
+ },
+ {
+  "id": 2406,
+  "members": [
+   "kanan"
+  ],
+  "set": "7th Anniversary Limited URs",
+  "setJa": "7周年記念衣装 限定UR",
+  "unidolized": false
+ },
+ {
+  "id": 2408,
+  "members": [
+   "mari"
+  ],
+  "set": "7th Anniversary Limited URs",
+  "setJa": "7周年記念衣装 限定UR",
+  "unidolized": false
+ },
+ {
+  "id": 2531,
+  "members": [
+   "you"
+  ],
+  "set": "Uniform",
+  "setJa": "ユニフォーム",
+  "unidolized": true
+ },
+ {
+  "id": 2532,
+  "members": [
+   "hanamaru"
+  ],
+  "set": "Uniform",
+  "setJa": "ユニフォーム",
+  "unidolized": true
+ },
+ {
+  "id": 2537,
+  "members": [
+   "riko"
+  ],
+  "set": "World Sweets",
+  "setJa": "世界のスイーツ",
+  "unidolized": false
+ },
+ {
+  "id": 2547,
+  "members": [
+   "dia"
+  ],
+  "set": "World Sweets",
+  "setJa": "世界のスイーツ",
+  "unidolized": false
+ },
+ {
+  "id": 2549,
+  "members": [
+   "yoshiko"
+  ],
+  "set": "World Sweets",
+  "setJa": "世界のスイーツ",
+  "unidolized": false
+ },
+ {
+  "id": 2556,
+  "members": [
+   "ruby"
+  ],
+  "set": "Uniform",
+  "setJa": "ユニフォーム",
+  "unidolized": true
+ },
+ {
+  "id": 2573,
+  "members": [
+   "chika"
+  ],
+  "set": "Uniform",
+  "setJa": "ユニフォーム",
+  "unidolized": true
+ },
+ {
+  "id": 2580,
+  "members": [
+   "kanan"
+  ],
+  "set": "Nine Wave Dolphin",
+  "setJa": "ナインウェイブドルフィン",
+  "unidolized": false
+ },
+ {
+  "id": 2582,
+  "members": [
+   "mari"
+  ],
+  "set": "Nine Wave Dolphin",
+  "setJa": "ナインウェイブドルフィン",
+  "unidolized": false
+ },
+ {
+  "id": 2627,
+  "members": [
+   "chika"
+  ],
+  "set": "Awaken the power",
+  "setJa": "Awaken the power",
+  "unidolized": true
+ },
+ {
+  "id": 2628,
+  "members": [
+   "riko"
+  ],
+  "set": "Awaken the power",
+  "setJa": "Awaken the power",
+  "unidolized": true
+ },
+ {
+  "id": 2629,
+  "members": [
+   "kanan"
+  ],
+  "set": "Awaken the power",
+  "setJa": "Awaken the power",
+  "unidolized": true
+ },
+ {
+  "id": 2630,
+  "members": [
+   "dia"
+  ],
+  "set": "Awaken the power",
+  "setJa": "Awaken the power",
+  "unidolized": true
+ },
+ {
+  "id": 2632,
+  "members": [
+   "you"
+  ],
+  "set": "Awaken the power",
+  "setJa": "Awaken the power",
+  "unidolized": true
+ },
+ {
+  "id": 2633,
+  "members": [
+   "yoshiko"
+  ],
+  "set": "Awaken the power",
+  "setJa": "Awaken the power",
+  "unidolized": true
+ },
+ {
+  "id": 2634,
+  "members": [
+   "hanamaru"
+  ],
+  "set": "Awaken the power",
+  "setJa": "Awaken the power",
+  "unidolized": true
+ },
+ {
+  "id": 2635,
+  "members": [
+   "mari"
+  ],
+  "set": "Awaken the power",
+  "setJa": "Awaken the power",
+  "unidolized": true
+ },
+ {
+  "id": 2636,
+  "members": [
+   "ruby"
+  ],
+  "set": "Awaken the power",
+  "setJa": "Awaken the power",
+  "unidolized": true
+ },
+ {
+  "id": 2797,
+  "members": [
+   "you"
+  ],
+  "set": "Fledgling",
+  "setJa": "ひな鳥",
+  "unidolized": true
+ },
+ {
+  "id": 2814,
+  "members": [
+   "hanamaru"
+  ],
+  "set": "8th Anniversary Limited URs",
+  "setJa": "8周年記念衣装 限定UR",
+  "unidolized": false
+ },
+ {
+  "id": 2830,
+  "members": [
+   "chika"
+  ],
+  "set": "Fantastic Departure!",
+  "setJa": "Fantastic Departure!",
+  "unidolized": false
+ },
+ {
+  "id": 2831,
+  "members": [
+   "you"
+  ],
+  "set": "Fantastic Departure!",
+  "setJa": "Fantastic Departure!",
+  "unidolized": false
+ },
+ {
+  "id": 2832,
+  "members": [
+   "ruby"
+  ],
+  "set": "Fantastic Departure!",
+  "setJa": "Fantastic Departure!",
+  "unidolized": false
+ },
+ {
+  "id": 2833,
+  "members": [
+   "kanan"
+  ],
+  "set": "Fantastic Departure!",
+  "setJa": "Fantastic Departure!",
+  "unidolized": false
+ },
+ {
+  "id": 2834,
+  "members": [
+   "dia"
+  ],
+  "set": "Fantastic Departure!",
+  "setJa": "Fantastic Departure!",
+  "unidolized": false
+ },
+ {
+  "id": 2835,
+  "members": [
+   "hanamaru"
+  ],
+  "set": "Fantastic Departure!",
+  "setJa": "Fantastic Departure!",
+  "unidolized": false
+ },
+ {
+  "id": 2840,
+  "members": [
+   "yoshiko"
+  ],
+  "set": "Fairytale Princess",
+  "setJa": "フェアリーテール・プリンセス",
+  "unidolized": false
+ },
+ {
+  "id": 2841,
+  "members": [
+   "riko"
+  ],
+  "set": "Fantastic Departure!",
+  "setJa": "Fantastic Departure!",
+  "unidolized": false
+ },
+ {
+  "id": 2842,
+  "members": [
+   "yoshiko"
+  ],
+  "set": "Fantastic Departure!",
+  "setJa": "Fantastic Departure!",
+  "unidolized": false
+ },
+ {
+  "id": 2843,
+  "members": [
+   "mari"
+  ],
+  "set": "Fantastic Departure!",
+  "setJa": "Fantastic Departure!",
+  "unidolized": false
+ },
+ {
+  "id": 2856,
+  "members": [
+   "chika"
+  ],
+  "set": "Fairytale Princess",
+  "setJa": "フェアリーテール・プリンセス",
+  "unidolized": false
+ },
+ {
+  "id": 2878,
+  "members": [
+   "riko"
+  ],
+  "set": "Water Fun Pick-up URs",
+  "setJa": "水遊び",
+  "unidolized": false
+ },
+ {
+  "id": 2880,
+  "members": [
+   "dia"
+  ],
+  "set": "Water Fun Pick-up URs",
+  "setJa": "水遊び",
+  "unidolized": false
+ },
+ {
+  "id": 2884,
+  "members": [
+   "mari"
+  ],
+  "set": "Water Fun Pick-up URs",
+  "setJa": "水遊び",
+  "unidolized": false
+ },
+ {
+  "id": 2885,
+  "members": [
+   "ruby"
+  ],
+  "set": "Water Fun Pick-up URs",
+  "setJa": "水遊び",
+  "unidolized": false
+ },
+ {
+  "id": 2930,
+  "members": [
+   "kanan"
+  ],
+  "set": "Summer Vacation Pick-up URs",
+  "setJa": "夏休み",
+  "unidolized": false
+ },
+ {
+  "id": 2955,
+  "members": [
+   "chika"
+  ],
+  "set": "Thanksgiving Pick-up URs",
+  "setJa": "感謝祭",
+  "unidolized": false
+ },
+ {
+  "id": 2956,
+  "members": [
+   "riko"
+  ],
+  "set": "Thanksgiving Pick-up URs",
+  "setJa": "感謝祭",
+  "unidolized": false
+ },
+ {
+  "id": 2957,
+  "members": [
+   "kanan"
+  ],
+  "set": "Thanksgiving Pick-up URs",
+  "setJa": "感謝祭",
+  "unidolized": false
+ },
+ {
+  "id": 2958,
+  "members": [
+   "dia"
+  ],
+  "set": "Thanksgiving Pick-up URs",
+  "setJa": "感謝祭",
+  "unidolized": false
+ },
+ {
+  "id": 2959,
+  "members": [
+   "you"
+  ],
+  "set": "Thanksgiving Pick-up URs",
+  "setJa": "感謝祭",
+  "unidolized": false
+ },
+ {
+  "id": 2960,
+  "members": [
+   "yoshiko"
+  ],
+  "set": "Thanksgiving Pick-up URs",
+  "setJa": "感謝祭",
+  "unidolized": false
+ },
+ {
+  "id": 2961,
+  "members": [
+   "hanamaru"
+  ],
+  "set": "Thanksgiving Pick-up URs",
+  "setJa": "感謝祭",
+  "unidolized": false
+ },
+ {
+  "id": 2962,
+  "members": [
+   "mari"
+  ],
+  "set": "Thanksgiving Pick-up URs",
+  "setJa": "感謝祭",
+  "unidolized": false
+ },
+ {
+  "id": 2963,
+  "members": [
+   "ruby"
+  ],
+  "set": "Thanksgiving Pick-up URs",
+  "setJa": "感謝祭",
+  "unidolized": false
+ },
+ {
+  "id": 3069,
+  "members": [
+   "chika"
+  ],
+  "set": null,
+  "setJa": null,
+  "unidolized": false
+ },
+ {
+  "id": 3074,
+  "members": [
+   "yoshiko"
+  ],
+  "set": null,
+  "setJa": null,
+  "unidolized": false
+ },
+ {
+  "id": 3075,
+  "members": [
+   "hanamaru"
+  ],
+  "set": null,
+  "setJa": null,
+  "unidolized": false
+ },
+ {
+  "id": 3105,
+  "members": [
+   "you"
+  ],
+  "set": null,
+  "setJa": null,
+  "unidolized": true
+ },
+ {
+  "id": 3117,
+  "members": [
+   "riko"
+  ],
+  "set": null,
+  "setJa": null,
+  "unidolized": false
+ },
+ {
+  "id": 3119,
+  "members": [
+   "dia"
+  ],
+  "set": null,
+  "setJa": null,
+  "unidolized": false
+ },
+ {
+  "id": 3123,
+  "members": [
+   "mari"
+  ],
+  "set": null,
+  "setJa": null,
+  "unidolized": false
+ },
+ {
+  "id": 3124,
+  "members": [
+   "ruby"
+  ],
+  "set": null,
+  "setJa": null,
+  "unidolized": false
+ },
+ {
+  "id": 3142,
+  "members": [
+   "kanan"
+  ],
+  "set": null,
+  "setJa": null,
+  "unidolized": false
+ }
+]
