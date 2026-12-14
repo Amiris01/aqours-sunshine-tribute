@@ -13,6 +13,8 @@ import { whenIdle } from '../../lib/whenIdle'
 /** Cards shown at first (two rows on a wide screen), then a page more per request. */
 export const FIRST = 8
 export const PAGE = 48
+/** A remainder this small (one row or less) is shown at once rather than behind a button. */
+export const SMALL_REST = 4
 const ALBUM_ITEMS = '#album li[data-vt]'
 
 const chip =
@@ -34,14 +36,15 @@ export function Album() {
   const sets = useMemo(() => albumSets(member), [member])
   const filter = `${member}/${set}`
 
-  // How many are shown; starts over at two rows whenever the filter changes.
+  // How many are shown; starts over at two rows (or all, if only a row more) whenever the filter changes.
   const [limit, setLimit] = useState({ filter, n: FIRST })
   // The open card lives in the store so a link (#card/<id>) can open it too.
   const openCardId = useAlbum((s) => s.openCardId)
   const found = openCardId === null ? -1 : list.findIndex((c) => c.id === openCardId)
   const open = found >= 0 ? found : null
   // Keep the open card on the page (so focus can return to it on close).
-  const base = limit.filter === filter ? limit.n : FIRST
+  const first = list.length - FIRST <= SMALL_REST ? list.length : FIRST
+  const base = limit.filter === filter ? limit.n : first
   const needed = open === null ? 0 : open + 1
   const n = base >= needed ? base : FIRST + Math.ceil((needed - FIRST) / PAGE) * PAGE
   const everOpened = useRef(false)
@@ -52,7 +55,7 @@ export function Album() {
     <section id="album" className="relative scroll-mt-14 bg-[var(--color-afternoon)] px-5 pb-16 pt-24 text-ink md:pb-16 md:pt-32 md:px-10 [&>*]:mx-auto [&>*]:max-w-[1440px]">
       <SectionHeading title="album.h2" lead="album.lead" />
 
-      <div className="mt-10 flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] md:flex-wrap md:overflow-visible md:pb-0" role="group" aria-label={t('album.filter')}>
+      <div className="mt-12 flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] md:flex-wrap md:overflow-visible md:pb-0" role="group" aria-label={t('album.filter')}>
         <button type="button" className={chip} aria-pressed={member === null} onClick={() => transition(() => useAlbum.getState().setMember(null), ALBUM_ITEMS, 'album-card')}>
           {t('album.all')}
         </button>
@@ -71,9 +74,9 @@ export function Album() {
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-4">
-        <p aria-live="polite" className="tabular-nums text-ink-soft">{t('album.count', { n: String(list.length) })}</p>
+        <p aria-live="polite" className="tabular-nums text-ink-soft">{list.length === 1 ? t('album.countOne') : t('album.count', { n: String(list.length) })}</p>
         <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto">
-          {/* A native select: 70 sets scroll well in every phone's own picker. */}
+          {/* A native select: 27 sets and the newest cards scroll well in every phone's own picker. */}
           <select
             aria-label={t('album.set')}
             value={set ?? ''}

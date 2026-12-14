@@ -3,6 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "description": "A fan tribute landing page for Aqours (Love Live! Sunshine!!)",
   "scripts": {
     "dev": "vite",

@@ -1,6 +1,6 @@
-# Design archive
+# V1 design archive
 
-Reference material the current app (`/src`) was built from. **None of this is
+Reference material V1 (`v1/src`) was built from. **None of this is
 part of the build** — it's kept for historical context and as the source of
 truth for exact spacing, motion, and content.
 

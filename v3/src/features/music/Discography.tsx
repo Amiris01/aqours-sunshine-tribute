@@ -41,9 +41,9 @@ export function Discography() {
 
   return (
     <section id="music" className="relative scroll-mt-14 bg-night pb-12 text-moon md:pb-16">
-      <div className="mx-auto max-w-[1440px] px-5 pt-32 md:px-10">
+      <div className="mx-auto max-w-[1440px] px-5 pt-24 md:px-10 md:pt-32">
         <SectionHeading title="disc.h2" lead="disc.lead" />
-        <div className="mt-16 grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           {/* The stage: the song on air as a CD, its disc spinning while it plays; the selected one when nothing is on. */}
           <div data-testid="setlist-stage" className="relative lg:sticky lg:top-24 lg:self-start" style={{ '--accent': r0.accent } as CSSProperties}>
             <div className="relative mx-auto aspect-square w-full max-w-[520px]">
@@ -83,7 +83,7 @@ export function Discography() {
                       <span lang="ja" className="block text-base font-bold leading-snug [overflow-wrap:anywhere] sm:text-lg md:text-xl">{r.titleJp}</span>
                       {r.title !== r.titleJp && <>{' '}<span className="mt-0.5 block tabular-nums text-sm text-mono">{r.title}</span></>}
                       {onAir && (
-                        <span className="mt-2 inline-flex items-center gap-2 tabular-nums text-sm text-[var(--accent)]">
+                        <span className="mt-2 inline-flex items-center gap-2 text-sm text-[var(--accent)]">
                           {/* Equaliser: bounces while playing, holds still when paused or motion is reduced. */}
                           <span data-testid="eq" aria-hidden="true" className="flex h-3.5 items-end gap-[3px]">
                             {[0, 0.25, 0.5].map((d) => (
@@ -121,12 +121,12 @@ export function Discography() {
                               playingIndex === i && status !== 'error' ? usePlayer.getState().toggle() : usePlayer.getState().playAt(i)
                             }
                             style={{ color: onColor(r.accent) }}
-                            className="mt-5 inline-flex min-h-11 items-center gap-3 bg-[var(--accent)] px-5 py-2.5 tabular-nums text-sm font-bold transition hover:brightness-110"
+                            className="mt-5 inline-flex min-h-11 items-center gap-3 bg-[var(--accent)] px-5 py-2.5 text-sm font-bold transition hover:brightness-110"
                           >
                             {playing ? <PauseIcon /> : <PlayIcon />}
                             {playing ? t('np.pause') : t('np.play')}
                           </button>
-                          <p className="mt-3 max-w-[52ch] tabular-nums text-sm text-mono">{t('np.previewNote')}</p>
+                          <p className="mt-3 max-w-[52ch] text-sm text-mono">{t('np.previewNote')}</p>
                         </div>
                       </motion.div>
                     )}

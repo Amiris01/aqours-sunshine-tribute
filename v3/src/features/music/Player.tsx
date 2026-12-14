@@ -12,8 +12,9 @@ import { startSpotify } from './spotifyBridge'
 import { Visualizer } from './Visualizer'
 import { useLiveSpectrum } from '../../store/liveSpectrum'
 import { usePhase } from '../../lib/phase'
+import { DUR, EASE } from '../../motion/tokens'
 
-const btn = 'grid size-10 place-items-center text-[var(--fg)] transition hover:bg-[var(--line)] disabled:opacity-40'
+const btn = 'grid size-11 place-items-center text-[var(--fg)] transition hover:bg-[var(--line)] disabled:opacity-40'
 
 export function Player() {
   const t = useT()
@@ -103,7 +104,7 @@ export function Player() {
             initial={{ y: 120 }}
             animate={{ y: 0 }}
             exit={{ y: 120 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: DUR.base, ease: EASE }}
             style={{ '--accent': track.accent } as CSSProperties}
             data-phase={phase}
             className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-[var(--accent)] bg-[var(--panel)] text-[var(--fg)] transition-colors duration-500"
@@ -134,7 +135,7 @@ export function Player() {
               </p>
             )}
             <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 md:flex-nowrap">
-              <img src={track.cover} alt="" className="size-12 shrink-0 rounded-[3px]" />
+              <img src={track.cover} alt="" className="size-12 shrink-0" />
               <div className="min-w-0 flex-1 md:w-56 md:flex-none">
                 <p className="flex items-center gap-2 text-sm">
                   <span className="tabular-nums text-[var(--accent)]">{code}</span>
@@ -152,12 +153,12 @@ export function Player() {
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{ color: onColor(track.accent) }}
-                      className="bg-[var(--accent)] px-3 py-1.5 font-bold"
+                      className="inline-flex min-h-11 items-center bg-[var(--accent)] px-3 py-1.5 font-bold"
                     >
                       {t('np.openSpotify')}
                     </a>
                   )}
-                  <button type="button" onClick={retry} className="border border-[var(--line)] px-3 py-1.5 hover:border-[var(--fg)]">
+                  <button type="button" onClick={retry} className="min-h-11 border border-[var(--line)] px-3 py-1.5 hover:border-[var(--fg)]">
                     {t('np.retry')}
                   </button>
                 </div>
@@ -209,7 +210,7 @@ export function Player() {
                     aria-pressed={liveSpectrum.status === 'live'}
                     disabled={liveSpectrum.status === 'starting'}
                     onClick={() => (liveSpectrum.status === 'live' ? liveSpectrum.stop() : void liveSpectrum.start())}
-                    className="mr-1 inline-flex items-center gap-2 whitespace-nowrap border border-[var(--line)] px-3 py-1.5 text-sm text-[var(--muted)] transition hover:border-[var(--fg)] hover:text-[var(--fg)] aria-pressed:border-[var(--accent)] aria-pressed:text-[var(--fg)]"
+                    className="mr-1 inline-flex min-h-11 items-center gap-2 whitespace-nowrap border border-[var(--line)] px-3 py-1.5 text-sm text-[var(--muted)] transition hover:border-[var(--fg)] hover:text-[var(--fg)] aria-pressed:border-[var(--accent)] aria-pressed:text-[var(--fg)]"
                   >
                     <span
                       aria-hidden="true"
@@ -223,7 +224,7 @@ export function Player() {
                     href={openUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mr-1 inline-block whitespace-nowrap border border-[var(--line)] px-3 py-1.5 text-sm text-[var(--muted)] transition hover:border-[var(--fg)] hover:text-[var(--fg)]"
+                    className="mr-1 inline-flex min-h-11 items-center whitespace-nowrap border border-[var(--line)] px-3 py-1.5 text-sm text-[var(--muted)] transition hover:border-[var(--fg)] hover:text-[var(--fg)]"
                   >
                     {t('np.openSpotify')}
                   </a>

@@ -82,7 +82,8 @@ export function Dusk() {
 
   return (
     <section ref={ref} data-testid="dusk" data-static="false" className="relative h-[200svh] md:h-[250svh]">
-      <motion.div style={{ background: sky }} className="sticky top-0 flex h-svh items-center justify-center overflow-hidden">
+      {/* Once the 3D evening covers the box, its colour stops following the scroll (no full-screen repaint per frame). */}
+      <motion.div style={{ background: live ? '#000' : sky }} className="sticky top-0 flex h-svh items-center justify-center overflow-hidden">
         {/* The drawn evening: what shows until (or where) the 3D one can't. */}
         {!live && <>
         {/* The glow along the horizon: yellow low down, rose above it, widest around the sun. */}
@@ -148,7 +149,7 @@ export function Dusk() {
         {/* A way past the sunset for anyone who'd rather not scroll through it. */}
         <a
           href="#music"
-          className="absolute bottom-6 right-5 z-20 inline-flex min-h-11 items-center border border-moon/40 bg-night/75 px-4 tabular-nums text-sm text-moon transition-colors hover:border-moon md:bottom-8 md:right-10"
+          className="absolute bottom-6 right-5 z-20 inline-flex min-h-11 items-center border border-moon/40 bg-night/75 px-4 text-sm text-moon transition-colors hover:border-moon md:bottom-8 md:right-10"
         >
           {t('dusk.skip')}
         </a>

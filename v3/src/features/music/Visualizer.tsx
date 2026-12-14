@@ -138,8 +138,8 @@ export function Visualizer({ color, status, seed, progress, position = 0, bpm, b
       const cap = Math.max(1.5, h * 0.05)
       const sweep = s === 'loading' ? ((t * 0.6) % 1.4) - 0.2 : -1
       ctx.fillStyle = c
-      ctx.shadowColor = c
-      ctx.shadowBlur = Math.round(h * 0.3)
+      // Flat bars: no canvas glow (it read as a neon halo on the day's paper panel).
+      ctx.shadowBlur = 0
       for (let i = 0; i < BANDS; i++) {
         let v = heights.current[i]!
         if (s === 'static') v = tilt(i) * 0.35

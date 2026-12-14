@@ -9,10 +9,10 @@ import { useT } from '../../i18n'
 import { useMemberView } from '../../store/memberView'
 import { DUR, EASE } from '../../motion/tokens'
 
-// The trio steps up onto the stage once, the first time each unit scrolls into view.
+// The trio fades in once, the first time each unit scrolls into view.
 const stage: Variants = { hidden: {}, shown: { transition: { staggerChildren: 0.09 } } }
 const stepUp: Variants = {
-  hidden: { opacity: 0, y: 36 },
+  hidden: { opacity: 0, y: 0 },
   shown: { opacity: 1, y: 0, transition: { duration: DUR.slow, ease: EASE } },
 }
 
@@ -24,7 +24,7 @@ function UnitStage({ unit, side }: { unit: SubUnit; side: 'left' | 'right' }) {
   const text = (
     <div className="pb-4 pt-10 md:pb-28 md:pt-14">
       <h3>
-        <span className="inline-flex rounded-[3px] bg-white px-4 py-3">
+        <span className="inline-flex rounded-[4px] bg-white px-4 py-3">
           <img src={asset(unit.logo)} alt={unit.name} className="h-11 w-auto md:h-12" />
         </span>
       </h3>
@@ -62,11 +62,11 @@ function UnitStage({ unit, side }: { unit: SubUnit; side: 'left' | 'right' }) {
                 loading="lazy"
                 className="aspect-square w-full object-contain object-bottom transition duration-300 group-hover:-translate-y-2 group-focus-visible:-translate-y-2"
               />
-              {/* Her penlight, glowing at her feet on the stage floor. */}
+              {/* Her mark on the stage floor, in her image colour. */}
               <span
                 aria-hidden="true"
-                className="-mt-2 block h-1.5 w-2/3 rounded-full opacity-80 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
-                style={{ background: m.color, boxShadow: `0 0 18px 4px ${m.color}` }}
+                className="-mt-2 block h-0.5 w-2/3 opacity-80 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                style={{ background: m.color }}
               />
               <span className="mt-3 flex h-16 flex-col items-center justify-start text-center leading-tight md:h-20" style={{ color: floorText }}>
                 {before && <><span className="sr-only">{before.trim()}</span>{' '}</>}
@@ -90,7 +90,7 @@ function UnitStage({ unit, side }: { unit: SubUnit; side: 'left' | 'right' }) {
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-y-0 w-full md:w-1/2 ${side === 'right' ? 'right-0' : 'left-0'}`}
-        style={{ background: `radial-gradient(60% 80% at 50% 100%, color-mix(in oklch, ${unit.color} 38%, transparent), transparent 70%)` }}
+        style={{ background: `radial-gradient(60% 80% at 50% 100%, color-mix(in oklch, ${unit.color} 16%, transparent), transparent 70%)` }}
       />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-[var(--u)] md:h-24" />
       <div className="relative mx-auto grid max-w-6xl gap-2 px-4 md:grid-cols-2 md:gap-12">

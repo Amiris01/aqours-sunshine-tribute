@@ -77,7 +77,7 @@ const MemberSection = forwardRef(function MemberSection({ m, idx, showcase = fal
             className="msec-banner"
             style={{ backgroundImage: `url(${banner})` }}
             role="img"
-            aria-label={`${m.name} feature artwork`}
+            aria-label={t('member.artwork', { name: m.name })}
           />
           <div className="msec-scrim" />
         </>
@@ -104,7 +104,7 @@ const MemberSection = forwardRef(function MemberSection({ m, idx, showcase = fal
           </div>
           {sign && (
             <div className="m-sign-wrap">
-              <img className="m-sign" src={sign} alt={`${m.name} signature`} loading="lazy" />
+              <img className="m-sign" src={sign} alt={t('member.sign', { name: m.name })} loading="lazy" />
             </div>
           )}
         </div>

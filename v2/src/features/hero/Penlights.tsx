@@ -40,7 +40,7 @@ export function Penlights() {
                     <Blade color={m.color} className="h-24 w-auto transition-[filter] [--core:0.55] [--glow-far:12px] [--glow-near:7px] group-hover:[--core:0.95] group-hover:[--glow-far:30px] group-hover:[--glow-near:14px] group-focus-visible:[--core:0.95] group-focus-visible:[--glow-far:30px] group-focus-visible:[--glow-near:14px] sm:h-36" />
                   </span>
                 </span>
-                <span aria-hidden="true" className="hidden text-xs text-haze transition group-hover:text-ink sm:block">
+                <span aria-hidden="true" className="block whitespace-nowrap text-xs text-haze transition group-hover:text-ink">
                   {first}
                 </span>
               </button>

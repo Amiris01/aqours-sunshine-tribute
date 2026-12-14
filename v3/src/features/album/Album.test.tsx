@@ -1,6 +1,6 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { Album, FIRST, PAGE } from './Album'
+import { Album, FIRST, PAGE, SMALL_REST } from './Album'
 import { cards, cardsOf } from '../../content/cards'
 import { useLang } from '../../store/lang'
 import { useAlbum } from '../../store/album'
@@ -26,7 +26,7 @@ it('filters to one member and starts again at one page', async () => {
   const user = userEvent.setup()
   render(<Album />)
   await user.click(screen.getByRole('button', { name: 'Ruby', pressed: false }))
-  expect(screen.getByRole('button', { name: 'Ruby' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('button', { name: 'Ruby', pressed: true })).toHaveAttribute('aria-pressed', 'true')
   const ruby = cardsOf('ruby')
   expect(screen.getByText(`${ruby.length} cards`)).toBeInTheDocument()
   for (const b of grid()) expect(b.getAttribute('aria-label')).toMatch(/Ruby/)
@@ -86,10 +86,12 @@ it('narrows to one set, together with the member, and drops a set she is not in'
   render(<Album />)
   const pick = screen.getByRole('combobox', { name: 'Set' })
   await user.selectOptions(pick, 'Awaken the power')
-  expect(grid()).toHaveLength(FIRST)
+  // Nine: one more than two rows, so all of them at once.
+  expect(grid()).toHaveLength(9)
   expect(screen.getByText('9 cards')).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Ruby', pressed: false }))
   expect(grid()).toHaveLength(1)
+  expect(screen.getByText('1 card')).toBeInTheDocument()
   // A set without Ruby in it: choosing her goes back to all of hers.
   await user.click(screen.getByRole('button', { name: 'Everyone' }))
   const without = cards.find((c) => c.set && !cards.some((d) => d.set === c.set && d.members.includes('ruby')))!
@@ -97,4 +99,27 @@ it('narrows to one set, together with the member, and drops a set she is not in'
   await user.click(screen.getByRole('button', { name: 'Ruby', pressed: false }))
   expect(pick).toHaveValue('')
   expect(screen.getByText(`${cardsOf('ruby').length} cards`)).toBeInTheDocument()
+})
+
+it('shows all of one member\'s cards at once, with no button for the last few', async () => {
+  const user = userEvent.setup()
+  render(<Album />)
+  await user.click(screen.getByRole('button', { name: 'Ruby', pressed: false }))
+  const ruby = cardsOf('ruby')
+  expect(ruby.length).toBeGreaterThan(FIRST)
+  expect(ruby.length - FIRST).toBeLessThanOrEqual(SMALL_REST)
+  expect(grid()).toHaveLength(ruby.length)
+  expect(screen.queryByRole('button', { name: /^Show \d+ more$/ })).not.toBeInTheDocument()
+})
+
+it('counts a single card as “1 card” (1枚 in Japanese)', async () => {
+  const user = userEvent.setup()
+  const { rerender } = render(<Album />)
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Set' }), 'Awaken the power')
+  await user.click(screen.getByRole('button', { name: 'Ruby', pressed: false }))
+  expect(screen.getByText('1 card')).toBeInTheDocument()
+  expect(screen.queryByText('1 cards')).not.toBeInTheDocument()
+  act(() => useLang.getState().setLang('ja'))
+  rerender(<Album />)
+  expect(screen.getByText('1枚')).toBeInTheDocument()
 })

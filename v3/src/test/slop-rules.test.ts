@@ -65,7 +65,7 @@ it('has no scrolling text marquee', () => {
 })
 
 // Third pass (2026-12-04), from 20+ sources and two published detectors (design-slop-cop, impeccable):
-// what turned into a tell once everyone had stopped using purple gradients. See DESIGN-AUDIT.md.
+// what turned into a tell once everyone had stopped using purple gradients. See docs/DESIGN-AUDIT.md.
 const css = readFileSync(resolve('src/styles/index.css'), 'utf8')
 const html = readFileSync(resolve('index.html'), 'utf8')
 

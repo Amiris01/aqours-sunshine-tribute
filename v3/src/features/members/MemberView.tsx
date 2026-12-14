@@ -145,7 +145,7 @@ export function MemberView({ num, onNavigate, onClose, returnFocus }: Props) {
                       ['profile.trademark', pick(m.trademark, lang)],
                     ] as [Key, string][]).map(([k, v]) => (
                       <div key={k} className="min-w-0">
-                        <dt className="tabular-nums text-sm text-ink-soft">{t(k)}</dt>
+                        <dt className="text-sm text-ink-soft">{t(k)}</dt>
                         <dd className="mt-0.5 text-sm font-bold leading-tight [overflow-wrap:anywhere] md:text-base">{v}</dd>
                       </div>
                     ))}

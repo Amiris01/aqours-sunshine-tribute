@@ -20,16 +20,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # V1 (repo root) — unchanged.
+      # V1 (v1/) — published at the site root, /aqours-sunshine-tribute/.
       - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
+          cache-dependency-path: v1/package-lock.json
       - run: npm ci
+        working-directory: v1
       - run: npm run build
+        working-directory: v1
+      - run: mkdir -p dist && cp -r v1/dist/. dist/
 
-      # V2 (v2/) — its toolchain needs Node 22. Tests gate the deploy; the build
-      # is published beside V1 at /aqours-sunshine-tribute/v2/.
+      # V2 (v2/) — tests gate the deploy; published at /aqours-sunshine-tribute/v2/.
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -43,7 +46,7 @@ jobs:
         working-directory: v2
       - run: mkdir -p dist/v2 && cp -r v2/dist/. dist/v2/
 
-      # V3 (v3/) — same toolchain as V2; tests gate the deploy too.
+      # V3 (v3/) — tests gate the deploy; published at /aqours-sunshine-tribute/v3/.
       - uses: actions/setup-node@v7
         with:
           node-version: 22

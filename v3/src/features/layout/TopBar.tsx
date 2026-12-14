@@ -18,7 +18,7 @@ const LINKS: { href: string; key: Key }[] = [
 const SECTION_IDS = LINKS.map((l) => l.href.slice(1))
 
 /**
- * By day ink on sea-washed white; at night the same bar on black. The pill brings back a minimized player. On small
+ * By day ink on sea-washed white; at night the same bar on black. The player button brings back a minimized player. On small
  * screens the sections fold into a menu.
  */
 export function TopBar() {
@@ -73,10 +73,10 @@ export function TopBar() {
       }`}
     >
       <nav className="mx-auto flex h-14 max-w-[1440px] items-center gap-3 px-5 md:px-10">
-        <a href="#top" aria-label={t('nav.home')} className={`flex min-h-11 items-center ${night ? 'tabular-nums text-sm' : 'font-display text-xl'}`}>
+        <a href="#top" aria-label={t('nav.home')} className="flex min-h-11 items-center font-display text-xl">
           Aqours
         </a>
-        <ul className={`ml-4 hidden gap-5 md:flex lg:ml-8 lg:gap-7 ${night ? 'tabular-nums text-sm text-mono' : 'text-sm text-ink-soft'}`}>
+        <ul className={`ml-4 hidden gap-5 md:flex lg:ml-8 lg:gap-7 ${night ? 'text-sm text-mono' : 'text-sm text-ink-soft'}`}>
           {LINKS.map((l) => (
             <li key={l.href}>
               <a
@@ -141,7 +141,7 @@ export function TopBar() {
                   href={l.href}
                   aria-current={active === l.href.slice(1) ? 'location' : undefined}
                   onClick={() => setMenuOpen(false)}
-                  className={`flex min-h-11 items-center gap-4 py-3 ${night ? 'tabular-nums text-sm' : 'font-display text-3xl'}`}
+                  className="flex min-h-11 items-center gap-4 py-3 font-display text-3xl"
                 >
                   {t(l.key)}
                 </a>

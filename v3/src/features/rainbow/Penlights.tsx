@@ -56,10 +56,10 @@ export const Penlights = memo(function Penlights({ onHover }: { onHover?: (slug:
                   style={{ '--tilt': `${TILTS[i]}deg`, '--lean': `${TILTS[i]! > 0 ? -2 : 2}deg`, transform: `rotate(${TILTS[i]}deg)`, animationDelay: `${(i % 3) * -0.3}s` } as CSSProperties}
                 >
                   <span className="block transition duration-200 group-hover:-translate-y-2 group-focus-visible:-translate-y-2">
-                    <Blade color={m.color} className="h-24 w-auto transition-[filter] [--core:0.55] [--glow-far:12px] [--glow-near:7px] group-hover:[--core:0.95] group-hover:[--glow-far:30px] group-hover:[--glow-near:14px] group-focus-visible:[--core:0.95] group-focus-visible:[--glow-far:30px] group-focus-visible:[--glow-near:14px] sm:h-36" />
+                    <Blade color={m.color} className="h-24 w-auto [--core:0.55] [--glow-far:12px] [--glow-near:7px] group-hover:[--core:0.95] group-hover:[--glow-far:30px] group-hover:[--glow-near:14px] group-focus-visible:[--core:0.95] group-focus-visible:[--glow-far:30px] group-focus-visible:[--glow-near:14px] sm:h-36" />
                   </span>
                 </span>
-                <span aria-hidden="true" className="hidden tabular-nums text-sm text-mono transition group-hover:text-moon sm:block">
+                <span aria-hidden="true" className="hidden text-sm text-mono transition group-hover:text-moon sm:block">
                   {first}
                 </span>
               </button>

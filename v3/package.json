@@ -3,6 +3,9 @@
   "private": true,
   "version": "3.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "description": "Aqours fan tribute — V3",
   "scripts": {
     "dev": "vite",

@@ -331,3 +331,14 @@ starts at the top, and swipe-down closes only from the top. Tablets and desktop 
 Hero fact line removed again (2026-12-10): at 1920 px and wider the lineup (sized by width) rises into the line
 (placed by height), so "Nine school idols from Uchiura, Numazu" sat on the girls' heads. About says the same fact
 next. Still open: at 2560×1300 the tagline itself touches the heads (older than today's changes).
+
+## Unslop pass across V1, V2 and V3, 2026-12-14
+
+Five parallel audits (V1, V2, V3 day, V3 album and music, V3 night) found light slop in all three versions; the user
+chose polish mode for all three and a factual copy rewrite. V3 changes:
+the album says "1 card" for one-card sets and shows a member's ten cards without a "Show 2 more" button; the album lead
+says what it holds now (ten UR cards per member); the heading-to-content gap is 48 px in every section; the hero girls
+no longer drift on scroll (the sun keeps a smaller drift); the player visualizer has no glow; player and viewer controls
+are at least 44 px; the replay button presses in 140 ms like every other control; the close-up screens stop cycling
+while off screen; the penlight hover no longer tweens a blur; the dusk sky stops repainting once the live covers it;
+`tabular-nums` only where digits are; the 。 is gone from the Japanese About heading.

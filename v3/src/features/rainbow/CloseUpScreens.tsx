@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { AnimatePresence, m as motion } from 'motion/react'
 import { members } from '../../content/members'
 import { castCard, cardSrc } from '../../content/cards'
@@ -55,16 +55,26 @@ function CloseUp({ slug, side }: { slug: string | null; side: 'left' | 'right' }
 export function CloseUpScreens({ focus, up, still, className = '' }: { focus: string | null; up: string[]; still: boolean; className?: string }) {
   const [i, setI] = useState(0)
   const all = up.length === members.length
+  // The cutting only runs while the screens are on screen (no timer ticking for a hall scrolled away).
+  const ref = useRef<HTMLDivElement>(null)
+  const [seen, setSeen] = useState(true)
   useEffect(() => {
-    if (still || focus || !all) return
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([e]) => e && setSeen(e.isIntersecting))
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  useEffect(() => {
+    if (still || focus || !all || !seen) return
     const id = window.setInterval(() => setI((n) => (n + 1) % members.length), CYCLE_MS)
     return () => window.clearInterval(id)
-  }, [still, focus, all])
+  }, [still, focus, all, seen])
   const latest = up.at(-1) ?? null
   const left = focus ?? (all ? members[i]!.slug : latest)
   const right = focus ?? (all ? members[(i + 4) % members.length]!.slug : latest)
   return (
-    <div data-testid="led-screen" aria-hidden="true" className={`pointer-events-none ${className}`}>
+    <div ref={ref} data-testid="led-screen" aria-hidden="true" className={`pointer-events-none ${className}`}>
       <div className="absolute left-[2.5%] top-[7.5%] w-[16%]"><CloseUp slug={left} side="left" /></div>
       <div className="absolute right-[2.5%] top-[7.5%] w-[16%]"><CloseUp slug={right} side="right" /></div>
     </div>

@@ -11,6 +11,7 @@ import NowPlayingBar from './components/NowPlayingBar'
 import SubUnits from './components/SubUnits'
 import LangSwitch from './components/LangSwitch'
 import Waves from './components/Waves'
+import { ArrowDownIcon } from './components/Icons'
 
 // WebGL hero is decorative + heavy (pulls in three.js). Load it on demand so
 // three is split out of the initial bundle; the CSS sky fallback shows until
@@ -20,7 +21,7 @@ const WaterBackground = lazy(() => import('./components/WaterBackground'))
 // --- Tweakable options (exposed in the prototype) --------------------------
 //   parallax : 'Strong' | 'Subtle' | 'Off'  -> hero parallax intensity
 const CONFIG = {
-  parallax: 'Strong',
+  parallax: 'Subtle',
 }
 const PARALLAX_MULT = { Strong: 1, Subtle: 0.45, Off: 0 }
 
@@ -93,7 +94,7 @@ export default function App() {
     const track = rosterTrackRef.current
     if (track) {
       const cards = track.querySelectorAll('.roster-item')
-      cleanups.push(gsapReveal(gsap, ScrollTrigger, track, { children: cards, stagger: 0.06, y: 30 }))
+      cleanups.push(gsapReveal(gsap, ScrollTrigger, track, { children: cards, stagger: 0.06 }))
     }
 
     // Task 8 — Discography: spin the vinyl in + cascade the disc tiles.
@@ -101,8 +102,8 @@ export default function App() {
     if (vinyl) {
       const t = gsap.fromTo(
         vinyl,
-        { autoAlpha: 0, rotate: -90, scale: 0.8 },
-        { autoAlpha: 0.85, rotate: 0, scale: 1, duration: 1.1, ease: 'power2.out',
+        { autoAlpha: 0 },
+        { autoAlpha: 0.85, duration: 0.8, ease: 'power2.out',
           scrollTrigger: { trigger: '.disc-section', start: 'top 75%', toggleActions: 'play none none none' } }
       )
       cleanups.push(() => { if (t.scrollTrigger) t.scrollTrigger.kill(); t.kill() })
@@ -110,7 +111,7 @@ export default function App() {
     const discGrid = document.querySelector('.disc')
     if (discGrid) {
       const tiles = discGrid.querySelectorAll('.disc-tile')
-      cleanups.push(gsapReveal(gsap, ScrollTrigger, discGrid, { children: tiles, stagger: 0.07, y: 40 }))
+      cleanups.push(gsapReveal(gsap, ScrollTrigger, discGrid, { children: tiles, stagger: 0.07 }))
     }
     // Task 8 — Footer: mark/sub/note rise together.
     const foot = document.querySelector('.foot .reveal') || document.querySelector('.foot')
@@ -164,7 +165,10 @@ export default function App() {
           <div className="tagline">{t('hero.tagline')}</div>
         </div>
         <div className="scroll-cue" ref={cueRef}>
-          {t('hero.scrollCue')}<span className="arrow">↓</span>
+          {t('hero.scrollCue')}
+          <span className="arrow" aria-hidden="true">
+            <ArrowDownIcon />
+          </span>
         </div>
         <Waves />
       </div>
@@ -192,7 +196,7 @@ export default function App() {
         <button
           type="button"
           className="roster-arrow prev"
-          aria-label="Previous members"
+          aria-label={t('roster.prev')}
           onClick={() => scrollRoster(-1)}
         >
           <span className="chevron" aria-hidden="true" />
@@ -217,7 +221,7 @@ export default function App() {
         <button
           type="button"
           className="roster-arrow next"
-          aria-label="Next members"
+          aria-label={t('roster.next')}
           onClick={() => scrollRoster(1)}
         >
           <span className="chevron" aria-hidden="true" />
@@ -244,7 +248,6 @@ export default function App() {
             <DiscCard
               key={d.title}
               d={d}
-              index={i}
               isPlaying={playingIndex === i}
               onPlay={() => setPlayingIndex(i)}
             />

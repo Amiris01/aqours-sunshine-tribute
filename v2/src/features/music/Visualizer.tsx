@@ -139,7 +139,7 @@ export function Visualizer({ color, status, seed, progress, position = 0, bpm, b
       const sweep = s === 'loading' ? ((t * 0.6) % 1.4) - 0.2 : -1
       ctx.fillStyle = c
       ctx.shadowColor = c
-      ctx.shadowBlur = Math.round(h * 0.3)
+      ctx.shadowBlur = s === 'playing' ? Math.round(h * 0.12) : 0
       for (let i = 0; i < BANDS; i++) {
         let v = heights.current[i]!
         if (s === 'static') v = tilt(i) * 0.35

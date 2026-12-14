@@ -7,7 +7,7 @@
 
 /* "Day into Night": a bright day in Uchiura (sea-washed white, navy ink, sea blue,
    mikan) that turns into a night concert (black, penlight colour). Headings are set in
-   M PLUS Rounded 1c Black, fat and round like the Aqours logo, in both languages; body in its sister M PLUS 2. The page-level
+   M PLUS Rounded 1c Bold, round like the Aqours logo, in both languages; body in its sister M PLUS 2. The page-level
    --bg/--fg/... follow html[data-phase]; sections can also pin their own. */
 @theme {
   --color-paper: #f7fafc;   /* day page: sea-washed white */

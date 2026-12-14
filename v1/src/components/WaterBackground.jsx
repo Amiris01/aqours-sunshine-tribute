@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * Hero-only WebGL surface: gentle water plane + sun bloom + drifting blue
- * feathers (Aqours' earned blue-feather motif). Falls back to CSS (parent
+ * Hero-only WebGL surface: gentle water plane + sun bloom. (The drifting
+ * feather billboards were removed: they read as floating glassy rectangles.) Falls back to CSS (parent
  * shows .hero-fallback) under prefers-reduced-motion or when WebGL is
  * unavailable. The animation loop pauses when the tab is hidden or when
  * `active` is false, so the parent can stop work without unmounting.
@@ -136,27 +136,6 @@ export default function WaterBackground({ active = true }) {
     scene.add(sunLight)
     scene.add(new THREE.AmbientLight(0xeaf8ff, 0.9))
 
-    // Drifting translucent blue feathers (simple billboards).
-    const feathers = []
-    const fmat = new THREE.MeshBasicMaterial({
-      color: 0x9fd6f2,
-      transparent: true,
-      opacity: 0.5,
-    })
-    for (let i = 0; i < 7; i++) {
-      const fg = new THREE.PlaneGeometry(0.5, 1.1)
-      const f = new THREE.Mesh(fg, fmat)
-      f.position.set(
-        (Math.random() - 0.5) * 16,
-        1 + Math.random() * 7,
-        -4 - Math.random() * 8
-      )
-      f.rotation.z = Math.random() * Math.PI
-      f.userData.speed = 0.15 + Math.random() * 0.2
-      scene.add(f)
-      feathers.push(f)
-    }
-
     const base = geo.attributes.position.array.slice()
     let raf
     let t = 0
@@ -180,11 +159,6 @@ export default function WaterBackground({ active = true }) {
         pos.setZ(i, Math.sin(x * 0.35 + t) * 0.45 + Math.cos(y * 0.4 + t * 0.8) * 0.35)
       }
       pos.needsUpdate = true
-      feathers.forEach((f) => {
-        f.position.y -= f.userData.speed * 0.016 * 4
-        f.rotation.z += 0.003
-        if (f.position.y < -1) f.position.y = 8
-      })
       renderer.render(scene, camera)
     }
     tick()
@@ -194,13 +168,11 @@ export default function WaterBackground({ active = true }) {
         window.removeEventListener('resize', onResize)
         geo.dispose()
         mat.dispose()
-        fmat.dispose()
         sky.geometry.dispose()
         sky.material.dispose()
         skyTex.dispose()
         sunSprite.material.dispose()
         sunTex.dispose()
-        feathers.forEach((f) => f.geometry.dispose())
         renderer.dispose()
         if (renderer.domElement.parentNode) {
           renderer.domElement.parentNode.removeChild(renderer.domElement)

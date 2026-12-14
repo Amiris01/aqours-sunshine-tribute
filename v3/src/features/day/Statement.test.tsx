@@ -13,6 +13,6 @@ it('says who Aqours are, plainly, in English and Japanese', () => {
 
   useLang.getState().setLang('ja')
   rerender(<Statement />)
-  expect(screen.getByRole('heading', { level: 2, name: '海辺の町のスクールアイドル。' })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 2, name: '海辺の町のスクールアイドル' })).toBeInTheDocument()
   useLang.getState().setLang('en')
 })

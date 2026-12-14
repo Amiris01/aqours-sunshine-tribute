@@ -23,11 +23,6 @@ function UnitCard({ u }) {
       className={`unit-card reveal${shown ? ' in' : ''}`}
       style={{ '--c': u.color }}
     >
-      {/* Faint lead-member emblem watermark for depth. */}
-      {u.members[0]?.emblem && (
-        <img className="unit-watermark" src={u.members[0].emblem} alt="" aria-hidden="true" />
-      )}
-      <div className="unit-glow" aria-hidden="true" />
       <div className="unit-head">
         {logo ? (
           <h3 className="unit-name has-logo">
@@ -73,10 +68,10 @@ export default function SubUnits() {
     const cards = grid.querySelectorAll('.unit-card')
     const tween = gsap.fromTo(
       cards,
-      { autoAlpha: 0, y: 50, scale: 0.92, rotateZ: -1.5 },
+      { autoAlpha: 0, y: 24 },
       {
-        autoAlpha: 1, y: 0, scale: 1, rotateZ: 0,
-        duration: 0.7, ease: 'back.out(1.4)', stagger: 0.12,
+        autoAlpha: 1, y: 0,
+        duration: 0.6, ease: 'power2.out', stagger: 0.1,
         scrollTrigger: { trigger: grid, start: 'top 80%', toggleActions: 'play none none none' },
       }
     )

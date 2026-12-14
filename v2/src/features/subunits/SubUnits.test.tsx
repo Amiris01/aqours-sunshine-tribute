@@ -15,7 +15,7 @@ it('puts each unit trio on its own stage with tagline and members', () => {
   render(<SubUnits />)
   expect(screen.getAllByRole('article')).toHaveLength(3)
   const azalea = unit('AZALEA')
-  expect(azalea).toHaveTextContent('Cool, composed, and effortlessly elegant.')
+  expect(azalea).toHaveTextContent('Hanamaru, Kanan and Dia. Their debut single, “Torikoriko PLEASE!!”, came out in May 2016.')
   const trio = within(azalea).getAllByRole('button')
   expect(trio.map((b) => b.textContent)).toEqual(
     expect.arrayContaining([expect.stringContaining('Kanan'), expect.stringContaining('Dia'), expect.stringContaining('Hanamaru')]),
@@ -25,7 +25,7 @@ it('puts each unit trio on its own stage with tagline and members', () => {
 
 it('lists each unit\'s verified first single, setlist-style', () => {
   render(<SubUnits />)
-  expect(unit('CYaRon!')).toHaveTextContent('Unit Single 1')
+  expect(unit('CYaRon!')).toHaveTextContent('Unit single 1')
   expect(unit('CYaRon!')).toHaveTextContent('Genki Zenkai DAY! DAY! DAY!')
   expect(unit('CYaRon!')).toHaveTextContent('2016.05.11')
   expect(unit('AZALEA')).toHaveTextContent('Torikoriko PLEASE!!')

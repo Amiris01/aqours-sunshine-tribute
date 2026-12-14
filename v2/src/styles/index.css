@@ -29,6 +29,10 @@ body {
   background: var(--color-night);
   overflow-x: hidden;
 }
+/* Japanese: strict line breaking (no small kana or 。 at line start); balanced headings. */
+:lang(ja) { line-break: strict; }
+h1, h2, .font-display { text-wrap: balance; }
+
 :focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 3px;

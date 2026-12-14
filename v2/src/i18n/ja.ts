@@ -13,13 +13,12 @@ export const ja: Dict = {
   'hero.seriesLogo': 'assets/logo/Lovelive_sunshine_jp.png',
   'hero.seriesLogoAlt': 'ラブライブ！サンシャイン!! — スクールアイドルプロジェクト',
   'hero.eyebrowTag': "ファントリビュート",
-  'hero.tagline': '輝こう、私たちと一緒に — 今ここ、この海辺で。',
+  'hero.tagline': '輝こう、私たちと一緒に。今ここ、この海辺で。',
   'hero.play': "M01から再生",
-  'hero.scrollCue': 'スクロールして飛び込もう',
 
-  'about.h2': '9人の少女、ひとつの輝く海。',
+  'about.h2': '内浦のAqours',
   'about.lead':
-    'Aqours（アクア）は、静岡県沼津市の内浦にある浦の星女学院のスクールアイドルグループです。伝説のμ’sに憧れ、閉校の危機に立ち向かいながら、9人の仲間がただひとつの輝く夢を追いかけます — 今ここで、持てるすべてを懸けて輝くために。',
+    'Aqours（アクア）は、静岡県沼津市の内浦にある浦の星女学院のスクールアイドルグループです。メンバーは1年生、2年生、3年生が3人ずつの9人です。',
   'about.foot': 'メンバー9人、サブユニット3組、2015年から。',
 
   'members.h2': "浦の星の9人",
@@ -34,7 +33,6 @@ export const ja: Dict = {
   'profile.birthday': '誕生日',
   'profile.zodiac': '星座',
   'profile.grade': '学年',
-  'profile.age': '年齢',
   'profile.height': '身長',
   'profile.blood': '血液型',
   'profile.color': 'イメージカラー',
@@ -44,26 +42,26 @@ export const ja: Dict = {
   'grade.2': '2年生',
   'grade.3': '3年生',
 
-  'blurb.01': 'ひとつの小さな願いをAqoursに変えた、果てしなく明るいリーダー。',
+  'blurb.01': 'Aqoursを始めたリーダー。',
   'blurb.02': '東京から転校し、海辺で勇気を見つけた、才能あふれるピアニストで作曲担当。',
   'blurb.03': 'みんなを支え、地に足をつけさせる、温かく冷静なダイバー。',
   'blurb.04': 'アイドルを心から愛する気持ちを隠す、凛とした生徒会長。',
-  'blurb.05': 'スポーティで陽気 — 海の上か、新しい衣装を縫っている時が一番幸せ。',
+  'blurb.05': 'スポーティで陽気。海の上か、新しい衣装を縫っている時が一番幸せ。',
   'blurb.06': '抗いがたいドラマチックな魅力を持つ、自称堕天使。',
   'blurb.07': '新しい世界に心を開いていく、穏やかな読書家ずら。',
-  'blurb.08': '声高に生き、さらに輝く、自由奔放な理事長でホテル令嬢。',
-  'blurb.09': 'ステージの光の下で最も明るく花開く、内気な末っ子。',
+  'blurb.08': '「シャイニー！」が口ぐせの、理事長でホテル令嬢。',
+  'blurb.09': 'ダイヤの妹。人見知りで、生まれた頃からのアイドル好き。',
 
   'subunits.h2': "3つのユニット",
-  'subunits.lead': '9人全員に加え、Aqoursは3つのサブユニットに分かれます — それぞれが独自のサウンドとスタイルを持っています。',
+  'subunits.lead': 'Aqoursは、3人ずつの3つのサブユニットとしても歌っています。',
   'subunits.single': "ユニットシングル{n}",
-  'subunit.tagline.CYaRon!': '明るく、元気いっぱい、海辺の陽光に満ちて。',
-  'subunit.tagline.AZALEA': 'クールで、落ち着いていて、さりげなく優雅。',
-  'subunit.tagline.Guilty Kiss': '大胆で、妖艶で、まぎれもなく印象的。',
+  'subunit.tagline.CYaRon!': '千歌、曜、ルビィの3人。2016年5月にデビューシングル「Genki Zenkai DAY! DAY! DAY!」を発売。',
+  'subunit.tagline.AZALEA': '花丸、果南、ダイヤの3人。2016年5月にデビューシングル「Torikoriko PLEASE!!」を発売。',
+  'subunit.tagline.Guilty Kiss': '梨子、善子、鞠莉の3人。2016年6月にデビューシングル「Strawberry Trapper」を発売。',
 
   'disc.h2': "セットリスト",
   'disc.playThis': "{title}を再生",
-  'disc.cover': '{title} のジャケット',
+  'disc.cover': '{title}のジャケット',
 
   'np.region': '音楽プレーヤー',
   'np.loading': '読み込み中…',
@@ -84,9 +82,9 @@ export const ja: Dict = {
   'journey.h2': 'あゆみ',
 
   'hero.penlight': "{name}のプロフィールを開く",
-  'hero.penlights': "ペンライト — メンバーを選ぶ",
+  'hero.penlights': "ペンライトでメンバーを選ぶ",
   'disc.lead': '2015年から2024年までのAqoursの10曲を、リリース順に。',
-  'np.onAir': "ON AIR",
+  'np.onAir': "再生中",
 
   'rainbow.h2': "Aqours Rainbow",
   'rainbow.caption': "2025年6月、ベルーナドームでのFinale LoveLive!では、両日ともファンがペンライトで客席に「Aqours Rainbow」を描きました。",
@@ -97,8 +95,8 @@ export const ja: Dict = {
   'np.liveNoAudio': "音声が共有されませんでした。「このタブ」を選び、「タブの音声を共有」をオンにしてください。",
   'np.liveError': "ライブスペクトラムを開始できませんでした。標準表示に切り替えます。",
 
-  'foot.mark': '輝け!!',
-  'foot.sub': 'Aqours、永遠の輝き。',
+  'foot.mark': 'Aqours',
+  'foot.sub': '沼津市内浦・浦の星女学院',
   'foot.note':
-    'ラブライブ！サンシャイン!! のAqoursを讃える、ファンメイドのトリビュートです。Aqours、そのキャラクター、楽曲は各権利者に帰属します。海辺で、愛を込めて。',
+    'ラブライブ！サンシャイン!! のAqoursを讃える、ファンメイドのトリビュートです。Aqours、そのキャラクター、楽曲は各権利者に帰属します。',
 }

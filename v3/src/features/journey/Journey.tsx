@@ -23,7 +23,7 @@ export function Journey() {
     <section id="journey" className="relative scroll-mt-14 bg-night pt-12 text-moon md:pt-16">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <SectionHeading title="journey.h2" />
-        <div className="mt-14 border-b border-wire">
+        <div className="mt-12 border-b border-wire">
           {byYear(timeline).map(([year, items]) => (
             <div
               key={year}

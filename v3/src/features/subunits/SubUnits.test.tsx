@@ -25,7 +25,7 @@ it('puts each unit trio on its own stage, named, with its members', () => {
 
 it('lists each unit\'s verified first single, setlist-style', () => {
   render(<SubUnits />)
-  expect(unit('CYaRon!')).toHaveTextContent('Unit Single 1')
+  expect(unit('CYaRon!')).toHaveTextContent('Unit single 1')
   expect(unit('CYaRon!')).toHaveTextContent('Genki Zenkai DAY! DAY! DAY!')
   expect(unit('CYaRon!')).toHaveTextContent('May 11, 2016')
   expect(unit('AZALEA')).toHaveTextContent('Torikoriko PLEASE!!')

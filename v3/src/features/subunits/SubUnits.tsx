@@ -18,8 +18,9 @@ const FACE = { cy: 0.19, fw: 0.095 }
 const COL = 1 / 3
 
 /**
- * Three units, three stages. The unit's name runs huge behind its trio, who slide
- * in from the edge in their 6th Anniversary cards (all standing, evenly posed); the debut single is printed like a setlist line.
+ * Three units, one band each in the unit's colour: its logo, the three names and its first
+ * single beside the trio in their 6th Anniversary cards (all standing, faces level).
+ * Each girl opens her profile.
  */
 export function SubUnits() {
   const t = useT()
@@ -44,13 +45,13 @@ export function SubUnits() {
               style={{ '--u': u.color } as CSSProperties}
               className="relative isolate overflow-hidden bg-[color-mix(in_oklab,var(--u)_30%,white)]"
             >
-              <div className={`relative z-10 mx-auto grid max-w-[1440px] items-end gap-6 px-5 pt-14 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:px-10 ${side === 'left' ? 'max-xl:md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:[&>*:first-child]:order-2' : ''}`}>
+              <div className={`relative z-10 mx-auto grid max-w-[1440px] items-end gap-6 px-5 ${ui === 0 ? 'pt-12' : 'pt-14'} md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:px-10 ${side === 'left' ? 'max-xl:md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:[&>*:first-child]:order-2' : ''}`}>
                 <div className="pb-14">
                   <img src={asset(u.logo)} alt={u.name} className="h-auto max-h-20 w-auto max-w-[min(100%,16rem)] object-contain object-left md:max-h-28 md:max-w-[min(100%,24rem)]" />
                   <p className="mt-6 text-2xl font-bold md:text-3xl">{u.members.map((m) => (lang === 'ja' ? m.jp : m.name.split(' ')[0])).join(lang === 'ja' ? '・' : ', ')}</p>
                   <p className="mt-6 flex flex-wrap items-baseline gap-x-3 border-t border-ink/20 pt-4 tabular-nums text-sm">
                     <span className="text-ink-soft">{t('subunits.single', { n: String(u.firstSingle.no) })}</span>
-                    <span className="text-sm font-bold tracking-normal">{u.firstSingle.title}</span>
+                    <span className="font-bold">{u.firstSingle.title}</span>
                     <time dateTime={u.firstSingle.date.replaceAll('.', '-')} className="text-ink-soft">{formatDate(u.firstSingle.date, lang)}</time>
                   </p>
                 </div>

@@ -54,12 +54,12 @@ export function Discography() {
                 <span className={`font-led text-lg ${onAir ? 'text-[var(--accent)]' : 'text-haze'}`}>
                   {code(i)}
                 </span>{' '}
-                <img src={r.cover} alt="" loading="lazy" className="size-12 rounded-[3px] object-cover md:size-14" />
+                <img src={r.cover} alt="" loading="lazy" className="size-12 rounded-[4px] object-cover md:size-14" />
                 <span>
                   <span lang="ja" className="block text-xl font-bold leading-snug md:text-2xl">{r.titleJp}</span>
                   {' '}<span className="mt-1 block text-haze">{r.title}</span>
                   {onAir && (
-                    <span className="mt-2 inline-flex items-center gap-2 text-sm font-bold text-[var(--accent)]">
+                    <span className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-[var(--accent)]">
                       {/* Equaliser: bounces while playing, holds still when paused or motion is reduced. */}
                       <span data-testid="eq" aria-hidden="true" className="flex h-3.5 items-end gap-[3px]">
                         {[0, 0.25, 0.5].map((d) => (
@@ -77,16 +77,15 @@ export function Discography() {
                 <span className="hidden text-sm text-haze md:block">{pick(r.kind, lang)}</span>{' '}
                 <span className="font-led text-lg">{r.year}</span>
               </button>
-              {/* Rows slide open and closed; the content fades in just behind the height. */}
+              {/* The open row's details fade in and settle; no height animation. */}
               <AnimatePresence initial={false}>
                 {open && (
                 <motion.div
                   key="panel"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ height: { duration: DUR.base, ease: EASE }, opacity: { duration: DUR.quick, ease: EASE } }}
-                  className="overflow-hidden"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, transition: { duration: 0 } }}
+                  transition={{ duration: DUR.base, ease: EASE }}
                 >
                 <div id={`setlist-${r.id}`} className="grid gap-6 pb-8 md:grid-cols-[4.5rem_12rem_1fr] md:gap-x-4">
                   <span aria-hidden="true" className="hidden md:block" />
@@ -105,7 +104,7 @@ export function Discography() {
                         playingIndex === i && status !== 'error' ? usePlayer.getState().toggle() : usePlayer.getState().playAt(i)
                       }
                       style={{ color: onColor(r.accent) }}
-                      className="mt-6 inline-flex items-center gap-3 rounded-[3px] bg-[var(--accent)] px-5 py-3 font-bold transition hover:brightness-110"
+                      className="mt-6 inline-flex items-center gap-3 rounded-[4px] bg-[var(--accent)] px-5 py-3 font-bold transition hover:brightness-110"
                     >
                       {playing ? <PauseIcon /> : <PlayIcon />}
                       {playing ? t('np.pause') : t('np.play')}

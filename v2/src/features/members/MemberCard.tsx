@@ -20,10 +20,10 @@ export function MemberCard({ member, onOpen, ref }: { member: ShownMember; onOpe
       type="button"
       onClick={onOpen}
       style={{ '--c': member.color, '--on-c': onColor(member.color) } as CSSProperties}
-      className="group relative flex h-44 w-full overflow-hidden rounded-[6px] bg-deep text-left transition duration-200 hover:-translate-y-0.5"
+      className="group relative flex h-44 w-full overflow-hidden rounded-[8px] bg-deep text-left"
     >
       <span className="relative block h-full flex-1 overflow-hidden bg-[color-mix(in_oklab,var(--c)_22%,var(--color-deep))]">
-        <img src={a.portrait} alt="" loading="lazy" className="absolute inset-x-0 top-0 h-[150%] w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" />
+        <img src={a.portrait} alt="" loading="lazy" className="absolute inset-x-0 top-0 h-[150%] w-full object-cover object-top" />
       </span>
       {/* Perforation: dashed tear line with the two punched notches. */}
       <span aria-hidden="true" className="relative w-0 border-l-2 border-dashed border-night/40">
@@ -35,7 +35,7 @@ export function MemberCard({ member, onOpen, ref }: { member: ShownMember; onOpe
         <span aria-hidden="true" className="font-led text-lg leading-none">No.{member.no}</span>
         <span>
           {before && <><span className="sr-only">{before.trim()}</span>{' '}</>}
-          <span className="block font-display text-xl leading-none lg:text-[1.35rem]">{first}</span>{' '}
+          <span className="block font-display text-xl leading-none lg:text-2xl">{first}</span>{' '}
           <span className="mt-1 block text-sm leading-tight">{rest.join(' ')}</span>
           {after && <span className="sr-only">{after}</span>}
         </span>

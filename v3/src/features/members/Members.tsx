@@ -41,7 +41,7 @@ export function Members() {
         <SectionHeading title="members.h2" />
       </div>
       <ul
-        className="mx-auto mt-10 grid max-w-[1440px] grid-cols-2 gap-x-3 gap-y-8 px-5 sm:mt-16 sm:grid-cols-3 sm:gap-4 md:px-10 lg:gap-6"
+        className="mx-auto mt-12 grid max-w-[1440px] grid-cols-2 gap-x-3 gap-y-8 px-5 sm:grid-cols-3 sm:gap-4 md:px-10 lg:gap-6"
       >
         {members.map((m, i) => (
           <li key={m.num} className={i === members.length - 1 ? 'max-sm:col-span-2' : undefined}>

@@ -1,7 +1,7 @@
 # Aqours Tribute — V2
 
 The V2 redesign ("Oceanic night", music-first) of the Aqours fan tribute. It is a
-standalone app; V1 at the repo root is unchanged.
+standalone app; V1 (`../v1`) is unchanged.
 
 Spec: `../docs/superpowers/specs/2026-09-23-v2-revamp-design.md`
 

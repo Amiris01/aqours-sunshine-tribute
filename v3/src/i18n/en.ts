@@ -51,7 +51,7 @@ export const en = {
 
   'subunits.h2': "Three units",
   'subunits.lead': "Aqours also performs as three sub-units of three, each with its own songs.",
-  'subunits.single': "Unit Single {n}",
+  'subunits.single': "Unit single {n}",
 
   'disc.h2': "Setlist",
   'disc.playThis': "Play {title}",
@@ -97,6 +97,7 @@ export const en = {
   'album.filter': "Show cards of",
   'album.all': "Everyone",
   'album.count': "{n} cards",
+  'album.countOne': "1 card",
   'album.unidolized': "Before idolizing",
   'album.open': "{names}, {set}",
   'album.set': "Set",

@@ -12,7 +12,7 @@ import { startSpotify } from './spotifyBridge'
 import { Visualizer } from './Visualizer'
 import { useLiveSpectrum } from '../../store/liveSpectrum'
 
-const btn = 'grid size-10 place-items-center rounded-[3px] text-ink transition hover:bg-line disabled:opacity-40'
+const btn = 'grid size-10 place-items-center rounded-[4px] text-ink transition hover:bg-line disabled:opacity-40'
 
 export function Player() {
   const t = useT()
@@ -130,7 +130,7 @@ export function Player() {
               </p>
             )}
             <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 md:flex-nowrap">
-              <img src={track.cover} alt="" className="size-12 shrink-0 rounded-[3px]" />
+              <img src={track.cover} alt="" className="size-12 shrink-0 rounded-[4px]" />
               <div className="min-w-0 flex-1 md:w-56 md:flex-none">
                 <p className="flex items-center gap-2 text-sm">
                   <span className="font-led text-[var(--accent)]">{code}</span>
@@ -148,12 +148,12 @@ export function Player() {
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{ color: onColor(track.accent) }}
-                      className="rounded-[3px] bg-[var(--accent)] px-3 py-1.5 font-bold"
+                      className="rounded-[4px] bg-[var(--accent)] px-3 py-2 font-medium"
                     >
                       {t('np.openSpotify')}
                     </a>
                   )}
-                  <button type="button" onClick={retry} className="rounded-[3px] border border-line px-3 py-1.5 hover:border-ink">
+                  <button type="button" onClick={retry} className="rounded-[4px] border border-line px-3 py-2 hover:border-ink">
                     {t('np.retry')}
                   </button>
                 </div>
@@ -166,7 +166,7 @@ export function Player() {
                       onClick={() => usePlayer.getState().toggle()}
                       aria-label={playing ? t('np.pause') : t('np.play')}
                       style={{ color: onColor(track.accent) }}
-                      className="grid size-11 place-items-center rounded-[3px] bg-[var(--accent)] transition hover:brightness-110"
+                      className="grid size-11 place-items-center rounded-[4px] bg-[var(--accent)] transition hover:brightness-110"
                     >
                       {status === 'loading' ? (
                         <span className="size-4 rounded-full border-2 border-current border-t-transparent motion-safe:animate-spin" />
@@ -205,7 +205,7 @@ export function Player() {
                     aria-pressed={liveSpectrum.status === 'live'}
                     disabled={liveSpectrum.status === 'starting'}
                     onClick={() => (liveSpectrum.status === 'live' ? liveSpectrum.stop() : void liveSpectrum.start())}
-                    className="mr-1 inline-flex items-center gap-2 whitespace-nowrap rounded-[3px] border border-line px-3 py-1.5 text-sm text-haze transition hover:border-ink hover:text-ink aria-pressed:border-[var(--accent)] aria-pressed:text-ink"
+                    className="mr-1 inline-flex items-center gap-2 whitespace-nowrap rounded-[4px] border border-line px-3 py-2 text-sm text-haze transition hover:border-ink hover:text-ink aria-pressed:border-[var(--accent)] aria-pressed:text-ink"
                   >
                     <span
                       aria-hidden="true"
@@ -219,7 +219,7 @@ export function Player() {
                     href={openUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mr-1 inline-block whitespace-nowrap rounded-[3px] border border-line px-3 py-1.5 text-sm text-haze transition hover:border-ink hover:text-ink"
+                    className="mr-1 inline-block whitespace-nowrap rounded-[4px] border border-line px-3 py-2 text-sm text-haze transition hover:border-ink hover:text-ink"
                   >
                     {t('np.openSpotify')}
                   </a>

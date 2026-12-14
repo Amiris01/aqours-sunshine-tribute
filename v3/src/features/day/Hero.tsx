@@ -24,9 +24,8 @@ export function Hero() {
   const barUp = usePlayer((s) => s.index >= 0 && !s.minimized)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const look = useCallback(() => ({ at: 'morning' as const, p: scrollYProgress.get() }), [scrollYProgress])
-  // The girls and the sun drift a little as you leave; the logo stays put.
-  const crowdY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '-10%'])
-  const sunY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '60%'])
+  // The sun sinks a little as you leave; the logo and the girls stay put.
+  const sunY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '20%'])
   // The sun's place is worked out from the hero's size, clear of both logos (see heroSunBox).
   const [sun, setSun] = useState<{ left: number; top: number; size: number } | null>(null)
   useLayoutEffect(() => {
@@ -91,11 +90,11 @@ export function Hero() {
       </div>
 
       {/* The nine, on the beach: one row, every face clear (two rows on phones). */}
-      <motion.div style={{ y: crowdY }} className="absolute inset-x-0 bottom-0 z-10 will-change-transform">
+      <div className="absolute inset-x-0 bottom-0 z-10">
         {/* On short screens the row narrows so the heads stay below the line of text. */}
         <FaceGroup role="day" layout={DAY_WIDE} priority className="mx-auto hidden wide:block" style={{ width: 'min(100%, calc((100svh - 340px) * 2.3))' }} />
         <FaceGroup role="day" layout={DAY_NARROW} priority testId="lineup-narrow" className="mx-auto tall:w-[min(100%,calc((90svh-30vw-5rem)*1.04))] wide:hidden" />
-      </motion.div>
+      </div>
 
       <NowPlayingCard className={`absolute left-5 z-30 transition-[bottom] duration-500 md:left-10 ${barUp ? 'bottom-[152px] md:bottom-24' : 'bottom-5 md:bottom-8'}`} />
     </section>

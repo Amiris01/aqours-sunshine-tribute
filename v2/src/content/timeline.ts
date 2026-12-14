@@ -12,7 +12,7 @@ export interface Milestone {
 export const timeline: Milestone[] = [
   { date: '2015.04', text: { en: 'Project Love Live! Sunshine!! begins.', ja: '「ラブライブ！サンシャイン!!」プロジェクト始動。' } },
   { date: '2015.10', text: { en: 'Debut single “Kimi no Kokoro wa Kagayaiteru kai?”', ja: 'デビューシングル「君のこころは輝いてるかい？」' } },
-  { date: '2016.07', text: { en: 'TV anime season 1 — Uranohoshi, Uchiura, Numazu.', ja: 'TVアニメ第1期放送開始 — 沼津・内浦、浦の星女学院。' } },
+  { date: '2016.07', text: { en: 'TV anime season 1 — Uranohoshi, Uchiura, Numazu.', ja: 'TVアニメ第1期放送開始。舞台は沼津・内浦の浦の星女学院。' } },
   { date: '2017.10', text: { en: 'TV anime season 2.', ja: 'TVアニメ第2期放送開始。' } },
   { date: '2018.11', live: true, text: { en: '4th LoveLive! at Tokyo Dome.', ja: '東京ドームで4thライブ。' } },
   { date: '2018.12', live: true, text: { en: 'Special performance on NHK Kōhaku Uta Gassen.', ja: 'NHK紅白歌合戦に出演。' } },

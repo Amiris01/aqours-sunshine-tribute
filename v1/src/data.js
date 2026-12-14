@@ -22,7 +22,6 @@ const M = [
     colorName: 'Mikan Orange',
     trademark: 'Mikan obsession',
     color: '#ff7d2e',
-    blurb: 'The boundlessly cheerful leader who turned one small wish into Aqours.',
   },
   {
     num: '02',
@@ -39,7 +38,6 @@ const M = [
     colorName: 'Sakura Pink',
     trademark: 'Piano & books',
     color: '#f2799f',
-    blurb: 'A gifted pianist and composer who transferred from Tokyo and found her courage beside the sea.',
   },
   {
     num: '03',
@@ -56,7 +54,6 @@ const M = [
     colorName: 'Aqua Green',
     trademark: 'Scuba diving',
     color: '#16b6a8',
-    blurb: 'The warm, level-headed diver who keeps everyone steady and grounded.',
   },
   {
     num: '04',
@@ -73,7 +70,6 @@ const M = [
     colorName: 'Crimson Red',
     trademark: 'Secret idol mania',
     color: '#e23b4b',
-    blurb: 'The dignified council president hiding a deeply idol-loving heart.',
   },
   {
     num: '05',
@@ -90,7 +86,6 @@ const M = [
     colorName: 'Sky Blue',
     trademark: '“Yousoro!” salute',
     color: '#36b6f0',
-    blurb: 'Sporty and sunny — happiest on the water or stitching new costumes.',
   },
   {
     num: '06',
@@ -107,7 +102,6 @@ const M = [
     colorName: 'Twilight Grey',
     trademark: 'Fallen angel “Yohane”',
     color: '#8e8bb5',
-    blurb: 'A self-proclaimed fallen angel with an irresistible flair for drama.',
   },
   {
     num: '07',
@@ -124,7 +118,6 @@ const M = [
     colorName: 'Sunshine Yellow',
     trademark: '“…zura”',
     color: '#f3c52b',
-    blurb: 'A gentle bookworm opening up to a whole new world, zura.',
   },
   {
     num: '08',
@@ -141,7 +134,6 @@ const M = [
     colorName: 'Royal Purple',
     trademark: '“Shiny!”',
     color: '#a673c4',
-    blurb: 'The free-spirited school director and hotel heiress who lives loud and shines even louder.',
   },
   {
     num: '09',
@@ -158,7 +150,6 @@ const M = [
     colorName: 'Ruby Pink',
     trademark: '“Ganbaruby!”',
     color: '#ff7bb0',
-    blurb: 'The shy youngest who blossoms brightest under the stage lights.',
   },
 ]
 
@@ -193,13 +184,12 @@ const PORTRAITS = {
 // members appear on the page.
 const DISPLAY_ORDER = ['01', '05', '02', '09', '07', '06', '04', '03', '08']
 
-// Derived fields: zigzag flip on odd index, emblem placeholder label, asset srcs.
+// Derived fields: zigzag flip on odd index, asset srcs.
 export const members = DISPLAY_ORDER.map((num, i) => {
   const m = M.find((x) => x.num === num)
   return {
     ...m,
     flip: i % 2 === 1,
-    logoLabel: `[ ${m.name.split(' ')[0]} · emblem ]`,
     emblem: EMBLEMS[m.num] ? asset(`assets/members/${EMBLEMS[m.num]}`) : null,
     portrait: PORTRAITS[m.num] ? asset(`assets/members/${PORTRAITS[m.num]}`) : null,
   }
@@ -211,17 +201,14 @@ const SUBUNIT_META = [
   {
     name: 'CYaRon!',
     color: '#ff7d2e',
-    tagline: 'Bright, energetic, and full of seaside sunshine.',
   },
   {
     name: 'AZALEA',
     color: '#16b6a8',
-    tagline: 'Cool, composed, and effortlessly elegant.',
   },
   {
     name: 'Guilty Kiss',
     color: '#a673c4',
-    tagline: 'Bold, sultry, and unmistakably striking.',
   },
 ]
 

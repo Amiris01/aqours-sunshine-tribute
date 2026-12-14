@@ -67,7 +67,7 @@ export function Hero() {
         <button
           type="button"
           onClick={() => usePlayer.getState().playAt(0)}
-          className="mt-9 inline-flex items-center gap-3 rounded-[3px] bg-ink px-5 py-3 font-bold text-night transition hover:bg-white"
+          className="mt-9 inline-flex items-center gap-3 rounded-[4px] bg-ink px-5 py-3 font-bold text-night transition hover:bg-white"
         >
           <PlayIcon />
           {t('hero.play')}

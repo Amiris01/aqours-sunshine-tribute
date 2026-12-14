@@ -9,7 +9,7 @@ export function gsapReveal(gsap, ScrollTrigger, el, opts = {}) {
   if (!el) return () => {}
   const {
     children = null,
-    y = 40,
+    y = 16,
     stagger = 0.08,
     start = 'top 82%',
     scrub = false,
@@ -18,13 +18,12 @@ export function gsapReveal(gsap, ScrollTrigger, el, opts = {}) {
   const targets = children && children.length ? children : el
   const tween = gsap.fromTo(
     targets,
-    { autoAlpha: 0, y, scale: 0.985 },
+    { autoAlpha: 0, y },
     {
       autoAlpha: 1,
       y: 0,
-      scale: 1,
-      duration: 0.9,
-      ease: 'power3.out',
+      duration: 0.6,
+      ease: 'power2.out',
       stagger: children && children.length ? stagger : 0,
       scrollTrigger: {
         trigger: el,

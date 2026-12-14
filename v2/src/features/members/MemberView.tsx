@@ -16,7 +16,7 @@ interface Props {
   returnFocus(num: string): void
 }
 
-const navBtn = 'grid size-11 place-items-center rounded-[3px] border border-line text-ink transition hover:border-ink'
+const navBtn = 'grid size-11 place-items-center rounded-[4px] border border-line text-ink transition hover:border-ink'
 
 /** A member's page from the concert pamphlet: key art, then her profile. */
 export function MemberView({ num, onNavigate, onClose, returnFocus }: Props) {
@@ -91,7 +91,7 @@ export function MemberView({ num, onNavigate, onClose, returnFocus }: Props) {
                     initial={dir === 0 ? { opacity: 0, scale: 0.96 } : { opacity: 0, x: dir * 56 }}
                     animate={{ opacity: 1, scale: 1, x: 0 }}
                     transition={{ duration: DUR.slow, ease: EASE }}
-                    className="h-full overflow-hidden rounded-[6px] border-b-4 border-[var(--c)]"
+                    className="h-full overflow-hidden rounded-[8px] border-b-4 border-[var(--c)]"
                   >
                     <img src={memberAssets(m).banner} alt="" className="h-full w-full object-cover" />
                   </motion.div>
@@ -111,7 +111,7 @@ export function MemberView({ num, onNavigate, onClose, returnFocus }: Props) {
                   <p className="font-led text-lg leading-none text-[var(--c)] md:text-2xl">No.{m.no}</p>
                   <Dialog.Title className="mt-2 font-display text-[clamp(1.6rem,min(5vw,5.4dvh),3.5rem)] leading-[1.05]">{m.name}</Dialog.Title>
                   <p lang="ja" className="mt-1 text-haze md:text-lg">{m.jp}</p>
-                  <p className="mt-3 max-w-[48ch] text-[15px] leading-snug md:mt-5 md:text-lg md:leading-relaxed">{t(`blurb.${m.num}` as Key)}</p>
+                  <p className="mt-3 max-w-[48ch] text-base leading-snug md:mt-5 md:text-lg md:leading-relaxed">{t(`blurb.${m.num}` as Key)}</p>
                   <dl className="mt-4 grid grid-cols-3 gap-x-4 gap-y-3 border-t border-line pt-4 md:mt-6 md:gap-y-4 md:pt-5">
                     {([
                       ['profile.cv', lang === 'ja' ? m.cvJp : m.cv],

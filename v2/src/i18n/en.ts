@@ -14,11 +14,10 @@ export const en = {
   'hero.eyebrowTag': "Fan tribute",
   'hero.tagline': 'Shine with us — here, now, by the sea.',
   'hero.play': "Play from M01",
-  'hero.scrollCue': 'Scroll to dive in',
 
-  'about.h2': 'Nine girls, one shining sea.',
+  'about.h2': 'Aqours of Uchiura',
   'about.lead':
-    "Aqours is the school idol group of Uranohoshi Girls' High School in Uchiura, Numazu, on Japan's sun-soaked Shizuoka coast. Inspired by the legendary μ's and refusing to watch their school close, nine friends chase a single radiant dream — to shine, here and now, with everything they've got.",
+    "Aqours is the school idol group of Uranohoshi Girls' High School in Uchiura, Numazu, Shizuoka. Its nine members are three first years, three second years and three third years.",
   'about.foot': 'Nine members, three sub-units, since 2015.',
 
   'members.h2': "The nine of Uranohoshi",
@@ -33,32 +32,31 @@ export const en = {
   'profile.birthday': 'Birthday',
   'profile.zodiac': 'Zodiac',
   'profile.grade': 'Grade',
-  'profile.age': 'Age',
   'profile.height': 'Height',
-  'profile.blood': 'Blood Type',
-  'profile.color': 'Image Color',
+  'profile.blood': 'Blood type',
+  'profile.color': 'Image color',
   'profile.unit': 'Sub-unit',
   'profile.trademark': 'Trademark',
-  'grade.1': '1st Year',
-  'grade.2': '2nd Year',
-  'grade.3': '3rd Year',
+  'grade.1': '1st year',
+  'grade.2': '2nd year',
+  'grade.3': '3rd year',
 
-  'blurb.01': 'The boundlessly cheerful leader who turned one small wish into Aqours.',
+  'blurb.01': 'The leader who started Aqours.',
   'blurb.02': 'A gifted pianist and composer who transferred from Tokyo and found her courage beside the sea.',
   'blurb.03': 'The warm, level-headed diver who keeps everyone steady and grounded.',
   'blurb.04': 'The dignified council president hiding a deeply idol-loving heart.',
   'blurb.05': 'Sporty and sunny — happiest on the water or stitching new costumes.',
   'blurb.06': 'A self-proclaimed fallen angel with an irresistible flair for drama.',
   'blurb.07': 'A gentle bookworm opening up to a whole new world, zura.',
-  'blurb.08': 'The free-spirited school director and hotel heiress who lives loud and shines even louder.',
-  'blurb.09': 'The shy youngest who blossoms brightest under the stage lights.',
+  'blurb.08': 'The school director and hotel heiress, known for her “Shiny!”',
+  'blurb.09': 'Dia’s shy younger sister, an idol fan for as long as she can remember.',
 
   'subunits.h2': "Three units",
-  'subunits.lead': 'Beyond the full nine, Aqours splits into three sub-units — each with its own sound and style.',
-  'subunits.single': "Unit Single {n}",
-  'subunit.tagline.CYaRon!': 'Bright, energetic, and full of seaside sunshine.',
-  'subunit.tagline.AZALEA': 'Cool, composed, and effortlessly elegant.',
-  'subunit.tagline.Guilty Kiss': 'Bold, sultry, and unmistakably striking.',
+  'subunits.lead': 'Aqours also sings as three sub-units of three members each.',
+  'subunits.single': "Unit single {n}",
+  'subunit.tagline.CYaRon!': 'Chika, You and Ruby. Their debut single, “Genki Zenkai DAY! DAY! DAY!”, came out in May 2016.',
+  'subunit.tagline.AZALEA': 'Hanamaru, Kanan and Dia. Their debut single, “Torikoriko PLEASE!!”, came out in May 2016.',
+  'subunit.tagline.Guilty Kiss': 'Riko, Yoshiko and Mari. Their debut single, “Strawberry Trapper”, came out in June 2016.',
 
   'disc.h2': "Setlist",
   'disc.playThis': "Play {title}",
@@ -96,10 +94,10 @@ export const en = {
   'np.liveNoAudio': "No sound was shared. Choose “This tab” and keep “Share tab audio” on.",
   'np.liveError': "Couldn't start the live spectrum; showing the standard one.",
 
-  'foot.mark': 'Shine!!',
-  'foot.sub': 'Aqours, forever sunshine.',
+  'foot.mark': 'Aqours',
+  'foot.sub': "Uranohoshi Girls' High School, Uchiura, Numazu",
   'foot.note':
-    'A fan-made tribute celebrating Aqours from Love Live! Sunshine!! Aqours, its characters, and music are the property of their respective rights holders. Made with love, by the sea.',
+    'A fan-made tribute celebrating Aqours from Love Live! Sunshine!! Aqours, its characters, and music are the property of their respective rights holders.',
 } as const
 
 export type Key = keyof typeof en

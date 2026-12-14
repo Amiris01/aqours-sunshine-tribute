@@ -12,7 +12,7 @@ export function Statement() {
         <h2 className="font-display text-display leading-[1.05] [&:lang(ja)]:leading-[1.1]">
           {renderRich(t('about.h2'))}
         </h2>
-        <p className="mt-14 max-w-[38ch] text-lead leading-[1.3] text-[var(--color-moon)]">{renderRich(t('about.lead'))}</p>
+        <p className="mt-12 max-w-[38ch] text-lead leading-[1.3] text-[var(--color-moon)]">{renderRich(t('about.lead'))}</p>
       </div>
     </section>
   )

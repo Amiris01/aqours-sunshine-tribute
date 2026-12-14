@@ -108,7 +108,7 @@ export function CardViewer({ list, index, onIndex, onClose, returnFocus }: Props
                       type="button"
                       aria-pressed={unidolized}
                       onClick={() => useAlbum.getState().setUnidolized(!unidolized)}
-                      className="mt-6 border border-ink/15 px-4 py-2 text-sm transition hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+                      className="mt-6 min-h-11 border border-ink/15 px-4 py-2 text-sm transition hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
                     >
                       {t('album.unidolized')}
                     </button>

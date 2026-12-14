@@ -27,7 +27,7 @@ export function LangSwitch() {
   const t = useT()
   const lang = useLang((s) => s.lang)
   return (
-    <div role="group" aria-label={t('lang.label')} className="flex rounded-[3px] border border-line p-0.5 text-sm">
+    <div role="group" aria-label={t('lang.label')} className="flex rounded-[4px] border border-line p-0.5 text-sm">
       {OPTIONS.map((o) => (
         <button
           key={o.lang}

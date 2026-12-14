@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLang } from '../i18n/LanguageContext'
+import { PlayIcon, PauseIcon, PrevIcon, NextIcon, CloseIcon } from './Icons'
 
 // Load Spotify's IFrame API once and resolve when ready.
 let apiPromise = null
@@ -206,7 +207,7 @@ export default function NowPlayingBar({ tracks, index, onIndexChange, onClose })
             disabled={!canPrev}
             aria-label={t('np.prev')}
           >
-            ⏮
+            <PrevIcon />
           </button>
           <button
             type="button"
@@ -217,9 +218,9 @@ export default function NowPlayingBar({ tracks, index, onIndexChange, onClose })
             {loading ? (
               <span className="np-spinner" />
             ) : paused ? (
-              <span className="np-glyph np-glyph-play">▶</span>
+              <PlayIcon />
             ) : (
-              <span className="np-glyph">❚❚</span>
+              <PauseIcon />
             )}
           </button>
           <button
@@ -229,7 +230,7 @@ export default function NowPlayingBar({ tracks, index, onIndexChange, onClose })
             disabled={!canNext}
             aria-label={t('np.next')}
           >
-            ⏭
+            <NextIcon />
           </button>
         </div>
 
@@ -250,7 +251,7 @@ export default function NowPlayingBar({ tracks, index, onIndexChange, onClose })
         </div>
 
         <button type="button" className="np-close" onClick={onClose} aria-label={t('np.close')}>
-          ×
+          <CloseIcon />
         </button>
       </div>
 

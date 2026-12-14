@@ -27,9 +27,9 @@ export function Journey() {
                 <li
                   key={m.date + m.text.en}
                   data-live={m.live ? 'true' : 'false'}
-                  className={`grid grid-cols-[2.5rem_1fr] items-baseline gap-3 ${m.live ? 'border-l-4 border-aqours pl-3 -ml-4' : ''}`}
+                  className="grid grid-cols-[2.5rem_1fr] items-baseline gap-3"
                 >
-                  <span className="font-led text-haze">{m.date.length > 4 ? m.date.slice(5) : ''}</span>
+                  <span className={`font-led ${m.live ? 'text-aqours' : 'text-haze'}`}>{m.date.length > 4 ? m.date.slice(5) : ''}</span>
                   <span className={m.live ? 'text-xl font-bold leading-snug' : 'text-lg leading-snug'}>{pick(m.text, lang)}</span>
                 </li>
               ))}

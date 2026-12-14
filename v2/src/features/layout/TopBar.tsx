@@ -38,7 +38,7 @@ export function TopBar() {
               data-np-pill
               onClick={() => usePlayer.getState().setMinimized(false)}
               aria-label={`${t('np.expand')}: ${track.title}`}
-              className="flex max-w-40 items-center gap-2 rounded-[3px] border border-line px-3 py-1.5 text-sm hover:border-ink sm:max-w-60"
+              className="flex max-w-40 items-center gap-2 rounded-[4px] border border-line px-3 py-2 text-sm hover:border-ink sm:max-w-60"
             >
               {/* Tiny three-bar equaliser: moves while playing, rests when paused. */}
               <span

@@ -16,7 +16,7 @@ export const ja: Dict = {
   'hero.tagline': "「輝きたい!!」",
   'hero.play': "M01から再生",
 
-  'about.h2': "海辺の町のスクールアイドル。",
+  'about.h2': "海辺の町のスクールアイドル",
   'about.lead': "Aqours（アクア）は、静岡県沼津市内浦にある浦⁠の⁠星⁠女⁠学⁠院のスクールアイドルグループです。μ’sに憧れた高海千歌が始めたグループは9人になり、学校の統廃合を止めようと奮闘します。",
 
   'members.h2': "浦の星の9人",
@@ -40,10 +40,10 @@ export const ja: Dict = {
   'grade.2': '2年生',
   'grade.3': '3年生',
 
-  'blurb.01': "秋葉原の大型スクリーンでμ'sを見て、Aqoursを始めた。作詞担当。実家は内浦の温泉旅館。",
+  'blurb.01': "秋葉原の大型スクリーンでμ’sを見て、Aqoursを始めた。作詞担当。実家は内浦の温泉旅館。",
   'blurb.02': "音ノ木坂学院からの転校生。ピアノを弾き、作曲を担当。家は千歌の隣。",
   'blurb.03': "淡島にある家のダイビングショップを手伝い、振付を決める。口癖は「ハグしよ？」。",
-  'blurb.04': "生徒会長で、ルビィの姉。隠しているが、μ'sの大ファン。",
+  'blurb.04': "生徒会長で、ルビィの姉。隠しているが、μ’sの大ファン。",
   'blurb.05': "高飛び込みはナショナルチーム級。ステージ衣装も仕立てる。夢は父と同じ船長。",
   'blurb.06': "「堕天使ヨハネ」を名乗り、ファンを「リトルデーモン」と呼ぶ。とにかく運が悪い。",
   'blurb.07': "お寺の娘。日本文学を愛読し、聖歌隊で歌う。語尾は「ずら」。",
@@ -56,7 +56,7 @@ export const ja: Dict = {
 
   'disc.h2': "セットリスト",
   'disc.playThis': "{title}を再生",
-  'disc.cover': '{title} のジャケット',
+  'disc.cover': '{title}のジャケット',
 
   'np.region': '音楽プレーヤー',
   'np.loading': '読み込み中…',
@@ -79,7 +79,7 @@ export const ja: Dict = {
   'hero.penlight': "{name}のプロフィールを開く",
   'hero.penlights': "ペンライト：メンバーを選ぶ",
   'disc.lead': '2015年から2024年までのAqoursの10曲を、リリース順に。',
-  'np.onAir': "ON AIR",
+  'np.onAir': "再生中",
 
   'rainbow.h2': "Aqours Rainbow",
   'rainbow.caption': "Finale LoveLive! ～永久stage～（2025年6月21・22日、ベルーナドーム）では、アンコールを求める「Aqours！」コールの中、アリーナがみかん色、スタンドが点呼順に残る8色のペンライトに分かれ、5thライブの時と同じ会場に再び9色の虹が架かりました。",
@@ -98,6 +98,7 @@ export const ja: Dict = {
   'album.filter': "表示するメンバー",
   'album.all': "みんな",
   'album.count': "{n}枚",
+  'album.countOne': "1枚",
   'album.unidolized': "覚醒前",
   'album.open': "{names}「{set}」",
   'album.set': "セット",

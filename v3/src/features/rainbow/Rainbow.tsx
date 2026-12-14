@@ -181,7 +181,7 @@ export function Rainbow() {
             type="button"
             data-shown={done ? 'true' : 'false'}
             onClick={() => setStartedAt(performance.now())}
-            className="press absolute inset-x-0 bottom-[4%] z-[31] mx-auto min-h-11 w-fit border border-moon/40 bg-night/85 px-5 py-2 text-sm text-moon !transition-[opacity,border-color,transform] !duration-500 hover:border-moon focus-visible:opacity-100 data-[shown=false]:pointer-events-none data-[shown=false]:[&:not(:focus-visible)]:opacity-0"
+            className="press absolute inset-x-0 bottom-[4%] z-[31] mx-auto min-h-11 w-fit border border-moon/40 bg-night/85 px-5 py-2 text-sm text-moon ![transition:opacity_500ms_var(--ease-smooth),border-color_140ms_var(--ease-smooth),transform_140ms_var(--ease-smooth)] hover:border-moon focus-visible:opacity-100 data-[shown=false]:pointer-events-none data-[shown=false]:[&:not(:focus-visible)]:opacity-0"
           >
             {t('rainbow.replay')}
           </button>
@@ -189,9 +189,7 @@ export function Rainbow() {
       </div>
 
       <div className="mx-auto mt-10 max-w-[1440px] px-5 md:px-10">
-        <div className="flex flex-col items-start gap-4">
-          <p className="max-w-[56ch] tabular-nums text-lg leading-relaxed text-moon">{t('rainbow.caption')}</p>
-        </div>
+        <p className="max-w-[56ch] text-lg leading-relaxed text-moon">{t('rainbow.caption')}</p>
       </div>
       <div className="mt-12">
         <Penlights onHover={setFocus} />

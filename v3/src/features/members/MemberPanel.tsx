@@ -48,7 +48,7 @@ export function MemberPanel({ member, onOpen, wide = false, ref }: { member: Sho
           decoding="async"
           width={1024}
           height={1024}
-          className={`absolute left-[var(--x)] top-[var(--y)] w-[var(--w)] max-w-none origin-[50%_30%] transition duration-700 ${w ? 'max-sm:left-[var(--wx)] max-sm:top-[var(--wy)] max-sm:w-[var(--ww)]' : ''}`}
+          className={`absolute left-[var(--x)] top-[var(--y)] w-[var(--w)] max-w-none ${w ? 'max-sm:left-[var(--wx)] max-sm:top-[var(--wy)] max-sm:w-[var(--ww)]' : ''}`}
           style={{
             '--x': `${p.left * 100}%`, '--y': `${p.top * 0.8 * 100}%`, '--w': `${p.size * 100}%`,
             ...(w && { '--wx': `${w.left * 100}%`, '--wy': `${w.top * WIDE * 100}%`, '--ww': `${w.size * 100}%` }),
